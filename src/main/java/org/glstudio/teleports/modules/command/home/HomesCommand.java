@@ -6,6 +6,7 @@ import org.glstudio.nexus.modules.command.Command;
 import org.glstudio.nexus.modules.command.CommandManager;
 import org.glstudio.teleports.GTeleports;
 import org.glstudio.teleports.modules.menu.HomesMenu;
+import org.glstudio.teleports.modules.menu.HomesSelectMenu;
 
 import java.util.List;
 
@@ -45,7 +46,12 @@ public class HomesCommand extends Command {
             return;
         }
 
-        new HomesMenu(plugin, player).open();
+        // Without sharing there is nothing to choose between, so the player's own homes open directly.
+        if (plugin.getHomeShareManager().isEnabled()) {
+            new HomesSelectMenu(plugin, player).open();
+        } else {
+            new HomesMenu(plugin, player).open();
+        }
     }
 
     @Override

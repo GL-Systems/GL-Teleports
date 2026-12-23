@@ -548,12 +548,16 @@ spawn:
   # Leave empty to turn this off: deaths on another server always go to the network spawn.
   bed-respawn-server: ""
 
-# The /homes inventory menu.
+# The /homes inventory menus.
+#
+# /homes first asks whether to open the player's own homes or the ones shared with them; with
+# home-shares.enabled off it goes straight to their own homes.
 #
 # Turning this off does not remove the command: /homes then falls back to the chat listing,
 # which is also always available as /listhomes and is what console gets either way.
 #
-# Layout, icons and wording live in menus/teleports-homes.yml.
+# Layout, icons and wording live in menus/teleports-homes-select.yml (the choice),
+# menus/teleports-homes.yml (own homes) and menus/teleports-homes-shared.yml (shared homes).
 #
 # /warps has no menu; it prints its paged list.
 menus:

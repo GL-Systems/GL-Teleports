@@ -1,0 +1,50 @@
+config-version: 2
+
+# The /homes menu: choose between your own homes and the homes other players shared with you.
+#
+# With home-shares.enabled off in config.yml, /homes skips this menu and opens your own homes.
+#
+# Placeholders: %used% and %limit% (your homes and how many you may have), %count% (homes shared
+# with you). They show "..." for a moment while they load.
+
+# Any item, and the filler, can be turned off with "none" (for example: close: none).
+title: "&8Homes"
+size: 27
+
+# Drawn in every slot without a button. "filler: none" turns it off.
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+
+items:
+  # Opens menus/teleports-homes.yml.
+  own:
+    slot: 11
+    material: RED_BED
+    amount: 1
+    name: "&a&lYour Homes"
+    lore:
+      - "&7Used: &f%used%&7/&f%limit%"
+      - ""
+      - "&eClick &7to open"
+
+  # Opens menus/teleports-homes-shared.yml.
+  shared:
+    slot: 15
+    material: ENDER_PEARL
+    amount: 1
+    name: "&b&lShared With You"
+    lore:
+      - "&7Homes shared with you: &f%count%"
+      - ""
+      - "&eClick &7to open"
+
+  close:
+    slot: 22
+    material: BARRIER
+    amount: 1
+    name: "&c&lClose"
+    lore: []
+
+# Decoration that never covers a button. Add as many as you like.
+extra: {}

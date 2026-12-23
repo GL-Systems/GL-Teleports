@@ -7,7 +7,6 @@ import org.bukkit.event.inventory.ClickType;
 import org.glstudio.nexus.concurrent.Futures;
 import org.glstudio.nexus.modules.menu.button.Button;
 import org.glstudio.nexus.modules.menu.button.ButtonBuilder;
-import org.glstudio.nexus.modules.menu.button.ButtonPresets;
 import org.glstudio.nexus.modules.menu.config.MenuConfig;
 import org.glstudio.nexus.modules.menu.paginated.PaginatedMenu;
 import org.glstudio.nexus.utils.CC;
@@ -20,12 +19,14 @@ import org.glstudio.teleports.modules.model.Home;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Menu with a player's homes.
+ * Menu with a player's homes. When home sharing is on it is reached from {@link HomesSelectMenu}, and its
+ * back button returns there.
  */
 public class HomesMenu extends PaginatedMenu<Button> {
     private final GTeleports plugin;
@@ -77,6 +78,12 @@ public class HomesMenu extends PaginatedMenu<Button> {
         return fallback;
     }
 
+    // The filler also covers the list slots without a home, so the background stays whole.
+    @Override
+    protected Collection<Integer> fillerSkips() {
+        return List.of();
+    }
+
     @Override
     protected List<Button> getItems(Player viewer) {
         List<Home> current = homes;
@@ -101,10 +108,7 @@ public class HomesMenu extends PaginatedMenu<Button> {
 
     @Override
     protected Button getEmptyButton(Player viewer) {
-        if (loading) {
-            return ButtonPresets.loading("&eLoading...", "&7Please wait");
-        }
-        return new MenuConfig(plugin.getConfigManager().getHomesMenu()).builder("items.empty").build();
+        return new MenuConfig(plugin.getConfigManager().getHomesMenu()).builder(loading ? "items.loading" : "items.empty").build();
     }
 
     @Override
@@ -141,6 +145,15 @@ public class HomesMenu extends PaginatedMenu<Button> {
                     cfg.builder("items.next-page").onClickSimple(this::nextPage).build());
         }
 
+        // Added last and only to a free slot: a file written before this button existed falls back to the
+        // jar's slot, which may already hold one of its own buttons.
+        int backSlot = cfg.slot("items.back");
+        if (backSlot >= 0 && plugin.getHomeShareManager().isEnabled()) {
+            buttons.putIfAbsent(backSlot, cfg.builder("items.back")
+                    .onClickSimple(() -> new HomesSelectMenu(plugin, viewer).openLater()).build());
+        }
+
+        cfg.putExtras(buttons, "extra");
         return buttons;
     }
 
@@ -175,7 +188,14 @@ public class HomesMenu extends PaginatedMenu<Button> {
         return builder.build();
     }
 
-    private Material iconFor(MenuConfig cfg, Home home) {
+    /**
+     * Returns the icon of a home: the one of its world in {@code world-icons}, or {@code items.home.material}.
+     *
+     * @param cfg  the menu file
+     * @param home the home
+     * @return the material
+     */
+    static Material iconFor(MenuConfig cfg, Home home) {
         String world = home.getWorld() == null ? "" : home.getWorld().toLowerCase(java.util.Locale.ROOT);
         String override = cfg.file().getString("world-icons." + world, null);
 

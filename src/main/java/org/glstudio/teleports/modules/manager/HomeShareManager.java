@@ -156,6 +156,32 @@ public class HomeShareManager {
     }
 
     /**
+     * Describes how long a share has left: the {@code share.permanent} text, or the largest whole unit
+     * left (days, hours, minutes or seconds).
+     *
+     * @param share the share
+     * @return the text
+     */
+    public String describeExpiry(HomeShare share) {
+        if (share.isPermanent()) {
+            return plugin.getMessages().raw("share.permanent");
+        }
+
+        long seconds = share.remainingSeconds();
+
+        if (seconds >= 86400) {
+            return (seconds / 86400) + "d";
+        }
+        if (seconds >= 3600) {
+            return (seconds / 3600) + "h";
+        }
+        if (seconds >= 60) {
+            return (seconds / 60) + "m";
+        }
+        return seconds + "s";
+    }
+
+    /**
      * Tells whether a visitor may use a home.
      */
     public CompletableFuture<Boolean> mayUse(UUID visitor, UUID owner, String home) {

@@ -13,6 +13,8 @@ public class ConfigManager extends ConfigSet {
     private final ConfigFile mainConfig, languageConfig, databaseConfig;
 
     private final ConfigFile homesMenu;
+    private final ConfigFile homesSelectMenu;
+    private final ConfigFile sharedHomesMenu;
 
     private final ConfigFile playerWarpsConfig;
 
@@ -38,6 +40,8 @@ public class ConfigManager extends ConfigSet {
         this.databaseConfig = track(new ConfigFile(plugin, "database.yml"));
 
         this.homesMenu = track(new ConfigFile(plugin, "menus", "teleports-homes.yml"));
+        this.homesSelectMenu = track(new ConfigFile(plugin, "menus", "teleports-homes-select.yml"));
+        this.sharedHomesMenu = track(new ConfigFile(plugin, "menus", "teleports-homes-shared.yml"));
 
         this.playerWarpsConfig = track(new ConfigFile(plugin, "player-warps.yml"));
 

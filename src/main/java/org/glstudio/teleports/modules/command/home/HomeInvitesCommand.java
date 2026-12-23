@@ -60,7 +60,7 @@ public class HomeInvitesCommand extends Command {
                 plugin.getMessages().send(player, given ? "share.entry-given" : "share.entry-received",
                         "{player}", given ? name(share.inviteeName(), share) : name(share.ownerName(), share),
                         "{home}", share.home(),
-                        "{expires}", expiry(share));
+                        "{expires}", plugin.getHomeShareManager().describeExpiry(share));
             }
         }), "HomeInvitesCommand#list", player);
     }
@@ -70,25 +70,6 @@ public class HomeInvitesCommand extends Command {
             return recorded;
         }
         return share.owner().toString().substring(0, 8);
-    }
-
-    private String expiry(HomeShare share) {
-        if (share.isPermanent()) {
-            return plugin.getMessages().raw("share.permanent");
-        }
-
-        long seconds = share.remainingSeconds();
-
-        if (seconds >= 86400) {
-            return (seconds / 86400) + "d";
-        }
-        if (seconds >= 3600) {
-            return (seconds / 3600) + "h";
-        }
-        if (seconds >= 60) {
-            return (seconds / 60) + "m";
-        }
-        return seconds + "s";
     }
 
     @Override
