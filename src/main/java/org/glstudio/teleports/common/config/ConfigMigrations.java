@@ -34,7 +34,8 @@ public final class ConfigMigrations {
         // confirmations are sections in the common confirm layout, with the slots and items they had.
         for (ConfigFile menu : configs.all()) {
             if (!isMenu(menu)) continue;
-            String name = menu.getFileName();
+            // getFileName() is the path inside the plugin folder ("menus/x.yml"); the cases are bare names.
+            String name = menu.getFile().getName();
             ConfigMigrator.of(menu).step(2, file -> {
                 switch (name) {
                     case "teleports-homes.yml" -> confirm(file, "confirm", "confirm");
