@@ -5,6 +5,7 @@ import org.bukkit.entity.Player;
 import org.glstudio.nexus.concurrent.Futures;
 import org.glstudio.nexus.modules.command.Command;
 import org.glstudio.nexus.modules.command.CommandManager;
+import org.glstudio.nexus.utils.DateFormats;
 import org.glstudio.nexus.utils.DurationParser;
 import org.glstudio.teleports.GTeleports;
 import org.glstudio.teleports.core.util.Permissions;
@@ -17,10 +18,10 @@ import org.glstudio.teleports.modules.model.PlayerWarpCategory;
 import org.glstudio.teleports.modules.model.PlayerWarpManagerEntry;
 import org.glstudio.teleports.modules.model.PlayerWarpWhitelistEntry;
 
-import java.text.SimpleDateFormat;
 import java.time.Duration;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -576,9 +577,9 @@ public class PlayerWarpCommand extends Command {
             return;
         }
 
-        SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
+        DateTimeFormatter format = DateFormats.of(plugin.getConfigManager().getMainConfig().resolved(), "dates.date", "dd/MM/yyyy", ZoneId.systemDefault());
         for (PlayerWarpBan ban : bans) {
-            String expires = ban.isPermanent() ? "never" : format.format(new Date(ban.expiresAt()));
+            String expires = ban.isPermanent() ? "never" : DateFormats.format(format, ban.expiresAt());
             plugin.getMessages().send(sender, "player-warp.ban.entry",
                     "{player}", ban.playerName(), "{reason}", ban.reason() == null ? "-" : ban.reason(),
                     "{expires}", expires);

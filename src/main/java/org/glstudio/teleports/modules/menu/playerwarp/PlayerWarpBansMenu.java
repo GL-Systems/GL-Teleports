@@ -11,14 +11,14 @@ import org.glstudio.nexus.modules.menu.button.ButtonPresets;
 import org.glstudio.nexus.modules.menu.config.MenuConfig;
 import org.glstudio.nexus.modules.menu.paginated.PaginatedMenu;
 import org.glstudio.nexus.utils.CC;
+import org.glstudio.nexus.utils.DateFormats;
 import org.glstudio.teleports.GTeleports;
 import org.glstudio.teleports.modules.menu.MenuItems;
 import org.glstudio.teleports.modules.model.PlayerWarp;
 import org.glstudio.teleports.modules.model.PlayerWarpBan;
 
-import java.text.SimpleDateFormat;
+import java.time.ZoneId;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -29,7 +29,6 @@ import java.util.Map;
 public class PlayerWarpBansMenu extends PaginatedMenu<Button> {
     private final GTeleports plugin;
     private final PlayerWarp warp;
-    private final SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
 
     private volatile List<PlayerWarpBan> bans;
     private volatile boolean loading = true;
@@ -41,6 +40,7 @@ public class PlayerWarpBansMenu extends PaginatedMenu<Button> {
         super(plugin.getMenuManager(), viewer,
                 CC.t(MenuItems.apply(new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu()).string("title", "&8Bans: %name%"), "%name%", warp.getName())),
                 new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu()).integer("size", 54));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu()).filler());
         this.plugin = plugin;
         this.warp = warp;
         setAutoRefresh(true);
@@ -77,7 +77,8 @@ public class PlayerWarpBansMenu extends PaginatedMenu<Button> {
 
         for (PlayerWarpBan ban : current) {
             OfflinePlayer target = Bukkit.getOfflinePlayer(ban.player());
-            String expires = ban.isPermanent() ? "never" : dateFormat.format(new Date(ban.expiresAt()));
+            String expires = ban.isPermanent() ? "never"
+                    : DateFormats.format(DateFormats.of(plugin.getConfigManager().getMainConfig().resolved(), "dates.date", "dd/MM/yyyy", ZoneId.systemDefault()), ban.expiresAt());
 
             Object[] placeholders = {
                     "%player%", ban.playerName(),

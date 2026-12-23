@@ -1,4 +1,4 @@
-config-version: 1
+config-version: 2
 
 # Star picker for /pw rate, reached from a warp's info screen. Picking a star opens a chat
 # prompt for the optional comment, then submits both together.
@@ -6,8 +6,14 @@ config-version: 1
 # Every item takes slot/material/amount/name/lore/glow/custom-model-data/item-flags, and an EXTRA
 # section of purely decorative extra items is supported the same way - see the top of
 # player-warps-list.yml for the full explanation and examples.
+# Any item, and the filler, can be turned off with "none" (for example: close: none).
 title: "&8Rate: %name%"
 size: 27
+
+# Drawn in every slot without a button or an entry. "filler: none" turns it off.
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
 
 items:
   star-1:
@@ -47,3 +53,6 @@ items:
     material: BARRIER
     name: "&c&lClose"
     lore: []
+
+# Decoration that never covers a button. Add as many as you like.
+extra: {}

@@ -36,6 +36,7 @@ public class PlayerWarpInfoMenu extends Menu {
         super(plugin.getMenuManager(), viewer,
                 CC.t(MenuItems.apply(new MenuConfig(plugin.getConfigManager().getPlayerWarpsInfoMenu()).string("title", "&8%name%"), "%name%", warp.getName())),
                 new MenuConfig(plugin.getConfigManager().getPlayerWarpsInfoMenu()).integer("size", 27));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsInfoMenu()).filler());
         this.plugin = plugin;
         this.warp = warp;
         setAutoRefresh(true);

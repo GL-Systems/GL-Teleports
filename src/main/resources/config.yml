@@ -682,3 +682,9 @@ migrate:
 
 # Miscellaneous settings
 clear-cooldowns-on-quit: false
+
+# How dates are written: "date" in player warp bans, "date-time" in /gltp history. Java date patterns,
+# such as dd/MM/yyyy or MM-dd HH:mm, in the server's time zone. The homes menu has its own date-format.
+dates:
+  date: "dd/MM/yyyy"
+  date-time: "dd/MM HH:mm"

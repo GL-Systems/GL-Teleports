@@ -9,13 +9,14 @@ import org.glstudio.nexus.modules.command.CommandManager;
 import org.glstudio.nexus.modules.lang.LanguageFile;
 import org.glstudio.nexus.modules.menu.MenuManager;
 import org.glstudio.nexus.modules.menu.chat.ChatInputManager;
+import org.glstudio.nexus.network.PacketBus;
 import org.glstudio.nexus.proxy.ProxyMessenger;
 import org.glstudio.nexus.utils.ResolvedConfig;
 import org.glstudio.nexus.utils.Tasks;
 import org.glstudio.teleports.common.config.MultiServerSettings;
+import org.glstudio.teleports.common.network.Packet;
 import org.glstudio.teleports.common.network.PacketHandler;
 import org.glstudio.teleports.common.storage.redis.PlayerRegistry;
-import org.glstudio.teleports.common.storage.redis.RedisService;
 import org.glstudio.teleports.core.ConfigManager;
 import org.glstudio.teleports.core.MultiServerSupervisor;
 import org.glstudio.teleports.core.ShutdownService;
@@ -79,7 +80,7 @@ public final class GTeleports extends JavaPlugin {
 
     private MultiServerSettings multiServerSettings;
     private MultiServerSupervisor multiServerSupervisor;
-    private RedisService redisService;
+    private PacketBus<Packet> packetBus;
     private PacketHandler packetHandler;
     private ProxyMessenger proxyMessenger;
     private Object placeholderExpansion;

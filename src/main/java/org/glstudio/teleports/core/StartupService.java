@@ -9,6 +9,7 @@ import org.glstudio.nexus.hooks.placeholder.PlaceholderHooks;
 import org.glstudio.nexus.lifecycle.Steps;
 import org.glstudio.nexus.modules.command.CommandManager;
 import org.glstudio.nexus.modules.lang.LanguageFile;
+import org.glstudio.nexus.network.PacketBus;
 import org.glstudio.nexus.proxy.ProxyMessenger;
 import org.glstudio.nexus.utils.Diagnostics;
 import org.glstudio.nexus.utils.LoggerUtils;
@@ -17,11 +18,12 @@ import org.glstudio.nexus.utils.TextFormat;
 import org.glstudio.teleports.GTeleports;
 import org.glstudio.teleports.api.GLTeleportsAPI;
 import org.glstudio.teleports.api.TeleportsAPI;
+import org.glstudio.teleports.common.config.ConfigMigrations;
 import org.glstudio.teleports.common.config.ConfigValidator;
 import org.glstudio.teleports.common.config.MultiServerSettings;
+import org.glstudio.teleports.common.network.Packet;
 import org.glstudio.teleports.common.network.PacketHandler;
 import org.glstudio.teleports.common.storage.redis.PlayerRegistry;
-import org.glstudio.teleports.common.storage.redis.RedisService;
 import org.glstudio.teleports.core.util.Permissions;
 import org.glstudio.teleports.modules.command.GLTeleportsCommand;
 import org.glstudio.teleports.modules.command.home.DelHomeCommand;
@@ -96,6 +98,7 @@ import org.glstudio.teleports.modules.placeholder.TeleportsExpansion;
 import org.glstudio.teleports.modules.service.BackupService;
 import org.glstudio.teleports.modules.service.PlayerWarpPurgeService;
 
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -163,6 +166,7 @@ public class StartupService {
 
             plugin.setMultiServerSettings(new MultiServerSettings(plugin.getConfigManager().getMainConfig()));
 
+            ConfigMigrations.apply(plugin.getConfigManager());
             plugin.getConfigManager().all().forEach(file -> file.checkVersion(CONFIG_VERSION, LoggerUtils::logWarn));
             reportLegacyKeys();
 
@@ -221,19 +225,19 @@ public class StartupService {
         try {
             NexusExecutors executors = plugin.getExecutors();
 
-            RedisService redisService = new RedisService(executors, settings);
+            PacketBus<Packet> bus = MultiServerSupervisor.newBus(settings);
+            plugin.setPacketBus(bus);
+            CompletableFuture.runAsync(() -> bus.connect(MultiServerSupervisor.SECRET_USE), executors.io())
+                    .orTimeout(REDIS_STARTUP_TIMEOUT_SECONDS, TimeUnit.SECONDS).join();
 
-            redisService.initialize().orTimeout(REDIS_STARTUP_TIMEOUT_SECONDS, TimeUnit.SECONDS).join();
-            plugin.setRedisService(redisService);
-
-            PacketHandler packetHandler = new PacketHandler(settings, executors, redisService);
+            PacketHandler packetHandler = new PacketHandler(settings, executors, bus);
             plugin.setPacketHandler(packetHandler);
 
             ProxyMessenger proxyMessenger = new ProxyMessenger(plugin);
             proxyMessenger.register();
             plugin.setProxyMessenger(proxyMessenger);
 
-            PlayerRegistry playerRegistry = new PlayerRegistry(plugin, redisService, executors, settings);
+            PlayerRegistry playerRegistry = new PlayerRegistry(plugin, bus.connector(), executors, settings);
             playerRegistry.startHeartbeat();
             plugin.setPlayerRegistry(playerRegistry);
 
@@ -242,7 +246,6 @@ public class StartupService {
             plugin.setCrossServerManager(crossServerManager);
 
             packetHandler.setCrossServerManager(crossServerManager);
-            redisService.setPacketHandler(packetHandler);
 
             LoggerUtils.logSuccess("Multi-server teleports enabled on channel '" + settings.getChannel()
                     + "' as '" + settings.getServerName() + "'.");
@@ -281,9 +284,8 @@ public class StartupService {
     }
 
     private void startPacketDelivery() {
-        if (plugin.getRedisService() != null) {
-            plugin.getRedisService().startSubscriber();
-            plugin.getRedisService().startConsumer();
+        if (plugin.getPacketBus() != null && plugin.getPacketHandler() != null) {
+            MultiServerSupervisor.startDelivery(plugin.getPacketBus(), plugin.getPacketHandler(), plugin.getMultiServerSettings());
         }
 
         if (plugin.getCrossServerManager() != null) {
@@ -296,9 +298,9 @@ public class StartupService {
             plugin.getPlayerRegistry().stopHeartbeat();
             plugin.setPlayerRegistry(null);
         }
-        if (plugin.getRedisService() != null) {
-            plugin.getRedisService().close();
-            plugin.setRedisService(null);
+        if (plugin.getPacketBus() != null) {
+            plugin.getPacketBus().close();
+            plugin.setPacketBus(null);
         }
         plugin.setPacketHandler(null);
         if (plugin.getProxyMessenger() != null) {

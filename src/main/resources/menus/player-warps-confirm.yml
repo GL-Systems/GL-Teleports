@@ -1,4 +1,4 @@
-config-version: 1
+config-version: 2
 
 # Asked before teleporting to a player warp that will charge the player. Opens from every way of
 # reaching a warp (/pw <name>, the lists, sponsored slots, the info screen) once the warp's
@@ -12,8 +12,14 @@ config-version: 1
 # Every item takes slot/material/amount/name/lore/glow/custom-model-data/item-flags, and an EXTRA
 # section of purely decorative extra items is supported the same way - see the top of
 # player-warps-list.yml for the full explanation and examples.
+# Any item, and the filler, can be turned off with "none" (for example: cancel: none).
 title: "&8Teleport for %cost%?"
 size: 27
+
+# Drawn in every slot without a button or an entry. "filler: none" turns it off.
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
 
 items:
   # Material is taken from the warp's own icon when it has one.
@@ -41,3 +47,6 @@ items:
     name: "&c&lCANCEL"
     lore:
       - "&eClick to cancel"
+
+# Decoration that never covers a button. Add as many as you like.
+extra: {}

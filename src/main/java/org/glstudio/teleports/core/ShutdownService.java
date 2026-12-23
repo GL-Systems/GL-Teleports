@@ -154,8 +154,8 @@ public class ShutdownService {
             plugin.getPlayerRegistry().stopHeartbeat();
         }
 
-        if (plugin.getRedisService() != null) {
-            plugin.getRedisService().close();
+        if (plugin.getPacketBus() != null) {
+            plugin.getPacketBus().close();
         }
 
         if (plugin.getProxyMessenger() != null) {

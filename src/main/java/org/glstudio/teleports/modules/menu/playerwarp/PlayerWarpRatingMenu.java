@@ -26,6 +26,7 @@ public class PlayerWarpRatingMenu extends Menu {
         super(plugin.getMenuManager(), viewer,
                 CC.t(MenuItems.apply(new MenuConfig(plugin.getConfigManager().getPlayerWarpsRatingMenu()).string("title", "&8Rate: %name%"), "%name%", warp.getName())),
                 new MenuConfig(plugin.getConfigManager().getPlayerWarpsRatingMenu()).integer("size", 27));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsRatingMenu()).filler());
         this.plugin = plugin;
         this.warp = warp;
     }

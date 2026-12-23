@@ -38,6 +38,7 @@ public class PlayerWarpWhitelistMenu extends PaginatedMenu<Button> {
         super(plugin.getMenuManager(), viewer,
                 CC.t(MenuItems.apply(new MenuConfig(plugin.getConfigManager().getPlayerWarpsWhitelistMenu()).string("title", "&8Whitelist: %name%"), "%name%", warp.getName())),
                 new MenuConfig(plugin.getConfigManager().getPlayerWarpsWhitelistMenu()).integer("size", 54));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsWhitelistMenu()).filler());
         this.plugin = plugin;
         this.warp = warp;
         setAutoRefresh(true);

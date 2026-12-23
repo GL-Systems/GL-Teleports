@@ -244,7 +244,7 @@ public class ConfigValidator {
         List<String> known = List.of("config-version", "multi-server", "MULTI_SERVER", "home-limits",
                 "teleport-settings", "blacklist", "safety", "effects", "backups", "last-location",
                 "menus", "history", "home-shares", "tpa-blocks", "cooldowns", "queue", "performance",
-                "spawn", "back", "migrate", "clear-cooldowns-on-quit");
+                "spawn", "back", "migrate", "clear-cooldowns-on-quit", "dates");
 
         for (String key : root.getKeys(false)) {
             if (!known.contains(key)) {

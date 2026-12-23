@@ -9,16 +9,17 @@ import org.glstudio.nexus.modules.menu.button.Button;
 import org.glstudio.nexus.modules.menu.button.ButtonBuilder;
 import org.glstudio.nexus.modules.menu.button.ButtonPresets;
 import org.glstudio.nexus.modules.menu.config.MenuConfig;
-import org.glstudio.nexus.modules.menu.extra.ConfirmMenu;
 import org.glstudio.nexus.modules.menu.paginated.PaginatedMenu;
 import org.glstudio.nexus.utils.CC;
+import org.glstudio.nexus.utils.DateFormats;
+import org.glstudio.nexus.utils.LoggerUtils;
 import org.glstudio.teleports.GTeleports;
 import org.glstudio.teleports.modules.manager.HomeManager;
 import org.glstudio.teleports.modules.model.Home;
 
-import java.text.SimpleDateFormat;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,7 +29,7 @@ import java.util.Map;
  */
 public class HomesMenu extends PaginatedMenu<Button> {
     private final GTeleports plugin;
-    private final SimpleDateFormat dateFormat;
+    private final DateTimeFormatter dateFormat;
 
     private volatile List<Home> homes;
     private volatile boolean loading = true;
@@ -40,9 +41,10 @@ public class HomesMenu extends PaginatedMenu<Button> {
         super(plugin.getMenuManager(), viewer,
                 CC.t(new MenuConfig(plugin.getConfigManager().getHomesMenu()).string("title", "&8Your Homes")),
                 new MenuConfig(plugin.getConfigManager().getHomesMenu()).integer("size", 54));
+        setFiller(new MenuConfig(plugin.getConfigManager().getHomesMenu()).filler());
         this.plugin = plugin;
-        this.dateFormat = new SimpleDateFormat(
-                new MenuConfig(plugin.getConfigManager().getHomesMenu()).string("date-format", "dd/MM/yyyy"));
+        this.dateFormat = DateFormats.of(new MenuConfig(plugin.getConfigManager().getHomesMenu()).string("date-format", "dd/MM/yyyy"),
+                "dd/MM/yyyy", ZoneId.systemDefault(), LoggerUtils::logWarn);
         setAutoRefresh(true);
         load();
     }
@@ -152,7 +154,7 @@ public class HomesMenu extends PaginatedMenu<Button> {
                 "%x%", Math.round(home.getX()),
                 "%y%", Math.round(home.getY()),
                 "%z%", Math.round(home.getZ()),
-                "%date%", dateFormat.format(new Date(home.getCreatedAt()))
+                "%date%", DateFormats.format(dateFormat, home.getCreatedAt())
         };
 
         ButtonBuilder builder = cfg.builder(path);
@@ -189,26 +191,12 @@ public class HomesMenu extends PaginatedMenu<Button> {
     private void confirmDelete(Home home) {
         MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getHomesMenu());
 
-        Button display = cfg.builder("items.home")
-                .material(iconFor(cfg, home))
-                .name(MenuItems.apply(cfg.name("items.home", "&a%name%"), "%name%", home.getName()))
-                .lore(List.of())
-                .build();
-
-        ConfirmMenu.confirm(plugin.getMenuManager(), viewer,
-                MenuItems.apply(cfg.string("confirm.title", "&8Delete home?"),
-                        "%name%", home.getName()),
-                display,
-                MenuItems.apply(cfg.string("confirm.accept", "&a&lDELETE"), "%name%", home.getName()),
-                MenuItems.apply(cfg.file().getStringList("confirm.accept-lore"), "%name%", home.getName()),
-                MenuItems.apply(cfg.string("confirm.cancel", "&c&lKEEP"), "%name%", home.getName()),
-                ButtonBuilder.of(Material.GRAY_STAINED_GLASS_PANE).name(" ").toItemStack(),
+        Confirms.open(plugin, viewer, cfg, "confirm", iconFor(cfg, home), new Object[]{"%name%", home.getName()},
                 () -> {
                     plugin.getHomeManager().deleteHome(viewer, home.getName())
                             .thenRun(() -> Bukkit.getScheduler().runTask(plugin,
                                     () -> new HomesMenu(plugin, viewer).open()));
                 },
-                () -> new HomesMenu(plugin, viewer).open()
-        );
+                () -> new HomesMenu(plugin, viewer).open());
     }
 }

@@ -644,7 +644,7 @@ public class CrossServerManager {
     }
 
     private void store(UUID uuid, PendingTeleport pending) {
-        if (plugin.getRedisService() == null) {
+        if (plugin.getPacketBus() == null) {
             return;
         }
 
@@ -660,7 +660,7 @@ public class CrossServerManager {
                         (pending.getExpiresAt() - System.currentTimeMillis()) / 1000);
 
                 try {
-                    plugin.getRedisService().set(pendingKey(uuid), GSON.toJson(pending), ttlSeconds);
+                    plugin.getPacketBus().connector().set(pendingKey(uuid), GSON.toJson(pending), ttlSeconds);
                 } catch (Exception error) {
                     LoggerUtils.logWarn("Could not persist the pending teleport for " + uuid
                             + "; it will be lost if this server restarts: " + error.getMessage());
@@ -672,13 +672,13 @@ public class CrossServerManager {
     }
 
     private CompletableFuture<Void> recoverStored(Player player) {
-        if (plugin.getRedisService() == null) {
+        if (plugin.getPacketBus() == null) {
             return CompletableFuture.completedFuture(null);
         }
 
         UUID uuid = player.getUniqueId();
 
-        return CompletableFuture.supplyAsync(() -> plugin.getRedisService().getAndDelete(pendingKey(uuid)),
+        return CompletableFuture.supplyAsync(() -> plugin.getPacketBus().connector().getAndDelete(pendingKey(uuid)),
                         plugin.getExecutors().io())
                 .thenAccept(raw -> {
                     if (raw == null) {
@@ -710,11 +710,11 @@ public class CrossServerManager {
             return;
         }
 
-        if (plugin.getRedisService() == null) {
+        if (plugin.getPacketBus() == null) {
             return;
         }
 
-        CompletableFuture.runAsync(() -> plugin.getRedisService().delete(pendingKey(uuid)),
+        CompletableFuture.runAsync(() -> plugin.getPacketBus().connector().delete(pendingKey(uuid)),
                 plugin.getExecutors().io()).exceptionally(error -> null);
     }
 

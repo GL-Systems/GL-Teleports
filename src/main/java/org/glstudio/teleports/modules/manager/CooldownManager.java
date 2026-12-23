@@ -1,6 +1,7 @@
 package org.glstudio.teleports.modules.manager;
 
 import org.bukkit.entity.Player;
+import org.glstudio.nexus.network.RedisConnector;
 import org.glstudio.nexus.utils.Cooldowns;
 import org.glstudio.nexus.utils.LoggerUtils;
 import org.glstudio.teleports.GTeleports;
@@ -101,10 +102,11 @@ public class CooldownManager {
             return;
         }
 
-        var redis = plugin.getRedisService();
-        if (redis == null || !redis.isRunning()) {
+        var bus = plugin.getPacketBus();
+        if (bus == null || !bus.isConnected()) {
             return;
         }
+        RedisConnector redis = bus.connector();
 
         plugin.getExecutors().io().execute(() -> {
             try {
@@ -132,19 +134,19 @@ public class CooldownManager {
         withRedis(redis -> redis.set(redisKey(uuid, type), "1", seconds));
     }
 
-    private void withRedis(java.util.function.Consumer<org.glstudio.teleports.common.storage.redis.RedisService> action) {
+    private void withRedis(java.util.function.Consumer<RedisConnector> action) {
         if (!networkEnabled()) {
             return;
         }
 
-        var redis = plugin.getRedisService();
-        if (redis == null || !redis.isRunning()) {
+        var bus = plugin.getPacketBus();
+        if (bus == null || !bus.isConnected()) {
             return;
         }
 
         plugin.getExecutors().io().execute(() -> {
             try {
-                action.accept(redis);
+                action.accept(bus.connector());
             } catch (Exception e) {
                 LoggerUtils.logDebug("CooldownManager", "Redis cooldown write failed: " + e.getMessage());
             }

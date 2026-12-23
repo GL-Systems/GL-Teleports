@@ -4,6 +4,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 import org.glstudio.nexus.concurrent.NexusExecutors;
+import org.glstudio.nexus.network.RedisConnector;
 import org.glstudio.nexus.utils.LoggerUtils;
 import org.glstudio.nexus.utils.Players;
 import org.glstudio.teleports.GTeleports;
@@ -29,7 +30,7 @@ public class PlayerRegistry {
     private static final long DIRECTORY_REFRESH_SECONDS = 20L;
 
     private final GTeleports plugin;
-    private final RedisService redisService;
+    private final RedisConnector redis;
     private final NexusExecutors executors;
     private final MultiServerSettings settings;
 
@@ -43,10 +44,10 @@ public class PlayerRegistry {
     /**
      * Creates the registry.
      */
-    public PlayerRegistry(GTeleports plugin, RedisService redisService, NexusExecutors executors,
+    public PlayerRegistry(GTeleports plugin, RedisConnector redis, NexusExecutors executors,
                           MultiServerSettings settings) {
         this.plugin = plugin;
-        this.redisService = redisService;
+        this.redis = redis;
         this.executors = executors;
         this.settings = settings;
     }
@@ -106,10 +107,10 @@ public class PlayerRegistry {
                 keys.add(uuidKey(player.getUniqueId()));
                 keys.add(nameKey(player.getName()));
             }
-            redisService.deleteAll(keys);
+            redis.deleteAll(keys);
 
-            redisService.delete(rosterKey(settings.getServerName()));
-            redisService.removeFromSet(serversKey(), settings.getServerName());
+            redis.delete(rosterKey(settings.getServerName()));
+            redis.removeFromSet(serversKey(), settings.getServerName());
         } catch (Exception e) {
             LoggerUtils.logDebug("PlayerRegistry", "Could not withdraw this server's roster: "
                     + e.getMessage());
@@ -145,8 +146,8 @@ public class PlayerRegistry {
 
         CompletableFuture.runAsync(
                         () -> {
-                            redisService.deleteIfOwnedBy(uuidKey(uuid), settings.getServerName());
-                            redisService.deleteIfValueIs(nameKey(playerName), uuid.toString());
+                            redis.deleteIfOwnedBy(uuidKey(uuid), settings.getServerName());
+                            redis.deleteIfValueIs(nameKey(playerName), uuid.toString());
                         },
                         executors.io())
                 .exceptionally(error -> {
@@ -168,12 +169,12 @@ public class PlayerRegistry {
      */
     public CompletableFuture<NetworkPlayer> lookup(String playerName) {
         return CompletableFuture.supplyAsync(() -> {
-            String uuid = redisService.get(nameKey(playerName));
+            String uuid = redis.get(nameKey(playerName));
             if (uuid == null) {
                 return null;
             }
 
-            String raw = redisService.get(uuidKey(uuid));
+            String raw = redis.get(uuidKey(uuid));
             return raw == null ? null : parse(raw);
         }, executors.io()).exceptionally(error -> {
             LoggerUtils.logWarn("Player registry lookup for '" + playerName + "' failed: "
@@ -248,8 +249,8 @@ public class PlayerRegistry {
         String server = settings.getServerName();
 
         CompletableFuture.runAsync(() -> {
-            redisService.set(rosterKey(server), roster, ENTRY_TTL_SECONDS);
-            redisService.addToSet(serversKey(), server);
+            redis.set(rosterKey(server), roster, ENTRY_TTL_SECONDS);
+            redis.addToSet(serversKey(), server);
         }, executors.io()).exceptionally(error -> {
             LoggerUtils.logWarn("Could not publish this server's roster; other servers will not "
                     + "complete its players: " + error.getMessage());
@@ -259,7 +260,7 @@ public class PlayerRegistry {
 
     private void refreshDirectory() {
         try {
-            Set<String> servers = redisService.membersOf(serversKey());
+            Set<String> servers = redis.membersOf(serversKey());
             List<String> others = new ArrayList<>();
             for (String server : servers) {
                 if (!settings.isLocalServer(server)) {
@@ -282,7 +283,7 @@ public class PlayerRegistry {
                 keys.add(rosterKey(server));
             }
 
-            List<String> rosters = redisService.getAll(keys);
+            List<String> rosters = redis.getAll(keys);
             Set<String> names = new LinkedHashSet<>();
             List<String> lapsed = new ArrayList<>();
 
@@ -302,7 +303,7 @@ public class PlayerRegistry {
             networkPlayers = List.copyOf(names);
 
             for (String server : lapsed) {
-                redisService.removeFromSet(serversKey(), server);
+                redis.removeFromSet(serversKey(), server);
                 seen.remove(lower(server));
             }
             knownServers = Set.copyOf(seen);
@@ -313,11 +314,11 @@ public class PlayerRegistry {
     }
 
     private void write(NetworkPlayer player) {
-        redisService.set(uuidKey(player.getUuid()),
+        redis.set(uuidKey(player.getUuid()),
                 player.getUuid() + ";" + player.getName() + ";" + player.getServer(),
                 ENTRY_TTL_SECONDS);
 
-        redisService.set(nameKey(player.getName()), player.getUuid().toString(), ENTRY_TTL_SECONDS);
+        redis.set(nameKey(player.getName()), player.getUuid().toString(), ENTRY_TTL_SECONDS);
     }
 
     private NetworkPlayer parse(String raw) {

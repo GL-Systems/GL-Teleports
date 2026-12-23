@@ -33,7 +33,7 @@ public class TpaRequestStore {
         }
 
         CompletableFuture.runAsync(
-                        () -> plugin.getRedisService().set(key(requestId), "1", timeoutSeconds),
+                        () -> plugin.getPacketBus().connector().set(key(requestId), "1", timeoutSeconds),
                         plugin.getExecutors().io())
                 .exceptionally(error -> {
                     LoggerUtils.logWarn("Could not record teleport request " + requestId
@@ -52,7 +52,7 @@ public class TpaRequestStore {
         }
 
         return CompletableFuture.supplyAsync(
-                        () -> plugin.getRedisService().getAndDelete(key(requestId)) != null,
+                        () -> plugin.getPacketBus().connector().getAndDelete(key(requestId)) != null,
                         plugin.getExecutors().io())
                 .exceptionally(error -> {
                     LoggerUtils.logWarn("Could not claim teleport request " + requestId
@@ -72,12 +72,12 @@ public class TpaRequestStore {
             return;
         }
 
-        CompletableFuture.runAsync(() -> plugin.getRedisService().delete(key(requestId)),
+        CompletableFuture.runAsync(() -> plugin.getPacketBus().connector().delete(key(requestId)),
                 plugin.getExecutors().io()).exceptionally(error -> null);
     }
 
     private boolean shared() {
-        return plugin.getCrossServerManager().isEnabled() && plugin.getRedisService() != null;
+        return plugin.getCrossServerManager().isEnabled() && plugin.getPacketBus() != null;
     }
 
     private String key(UUID requestId) {

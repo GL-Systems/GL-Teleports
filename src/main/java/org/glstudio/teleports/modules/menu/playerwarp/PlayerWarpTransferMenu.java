@@ -5,10 +5,10 @@ import org.bukkit.entity.Player;
 import org.glstudio.nexus.modules.menu.button.Button;
 import org.glstudio.nexus.modules.menu.button.ButtonBuilder;
 import org.glstudio.nexus.modules.menu.config.MenuConfig;
-import org.glstudio.nexus.modules.menu.extra.ConfirmMenu;
 import org.glstudio.nexus.modules.menu.paginated.PaginatedMenu;
 import org.glstudio.nexus.utils.CC;
 import org.glstudio.teleports.GTeleports;
+import org.glstudio.teleports.modules.menu.Confirms;
 import org.glstudio.teleports.modules.menu.MenuItems;
 import org.glstudio.teleports.modules.model.PlayerWarp;
 
@@ -31,6 +31,7 @@ public class PlayerWarpTransferMenu extends PaginatedMenu<Button> {
         super(plugin.getMenuManager(), viewer,
                 CC.t(MenuItems.apply(new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu()).string("title", "&8Transfer: %name%"), "%name%", warp.getName())),
                 new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu()).integer("size", 54));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu()).filler());
         this.plugin = plugin;
         this.warp = warp;
         setAutoRefresh(true);
@@ -103,16 +104,9 @@ public class PlayerWarpTransferMenu extends PaginatedMenu<Button> {
         MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu());
         Object[] placeholders = {"%name%", warp.getName(), "%player%", targetName};
 
-        ConfirmMenu.confirm(plugin.getMenuManager(), viewer,
-                MenuItems.apply(cfg.string("items.confirm.title", "&8Transfer?"), placeholders),
-                new ButtonBuilder().material(org.bukkit.Material.NAME_TAG).name(warp.getName()).build(),
-                MenuItems.apply(cfg.string("items.confirm.accept", "&a&lTRANSFER"), placeholders),
-                MenuItems.apply(cfg.file().getStringList("items.confirm.accept-lore"), placeholders),
-                MenuItems.apply(cfg.string("items.confirm.cancel", "&c&lCANCEL"), placeholders),
-                ButtonBuilder.of(org.bukkit.Material.GRAY_STAINED_GLASS_PANE).name(" ").toItemStack(),
+        Confirms.open(plugin, viewer, cfg, "confirm", null, placeholders,
                 () -> plugin.getPlayerWarpManager().transferOwner(viewer, warp.getName(), targetName)
                         .thenRun(() -> Bukkit.getScheduler().runTask(plugin, () -> viewer.closeInventory())),
-                () -> new PlayerWarpTransferMenu(plugin, viewer, warp).open()
-        );
+                () -> new PlayerWarpTransferMenu(plugin, viewer, warp).open());
     }
 }

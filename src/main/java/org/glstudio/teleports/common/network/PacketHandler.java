@@ -1,6 +1,7 @@
 package org.glstudio.teleports.common.network;
 
 import org.glstudio.nexus.concurrent.NexusExecutors;
+import org.glstudio.nexus.network.PacketBus;
 import org.glstudio.nexus.network.PacketDeduplicator;
 import org.glstudio.nexus.utils.LoggerUtils;
 import org.glstudio.teleports.common.config.MultiServerSettings;
@@ -10,7 +11,6 @@ import org.glstudio.teleports.common.network.packets.TeleportRequestPacket;
 import org.glstudio.teleports.common.network.packets.TpaRequestPacket;
 import org.glstudio.teleports.common.network.packets.TpaResponsePacket;
 import org.glstudio.teleports.common.network.packets.TpaTravelPacket;
-import org.glstudio.teleports.common.storage.redis.RedisService;
 import org.glstudio.teleports.modules.manager.CrossServerManager;
 import org.glstudio.teleports.modules.manager.TpaManager;
 
@@ -25,17 +25,17 @@ public class PacketHandler {
 
     private final MultiServerSettings settings;
     private final NexusExecutors executors;
-    private final RedisService redisService;
+    private final PacketBus<Packet> bus;
 
     private volatile CrossServerManager crossServerManager;
 
     /**
      * Creates the handler.
      */
-    public PacketHandler(MultiServerSettings settings, NexusExecutors executors, RedisService redisService) {
+    public PacketHandler(MultiServerSettings settings, NexusExecutors executors, PacketBus<Packet> bus) {
         this.settings = settings;
         this.executors = executors;
-        this.redisService = redisService;
+        this.bus = bus;
     }
 
     /**
@@ -53,7 +53,7 @@ public class PacketHandler {
     }
 
     private CompletableFuture<Void> attemptSend(Packet packet, int attemptNo) {
-        return CompletableFuture.runAsync(() -> redisService.publishPacket(packet), executors.io())
+        return CompletableFuture.runAsync(() -> publish(packet), executors.io())
                 .handle((result, error) -> error)
                 .thenCompose(error -> {
                     if (error == null) {
@@ -175,5 +175,35 @@ public class PacketHandler {
 
     private TpaManager tpaManager() {
         return crossServerManager == null ? null : crossServerManager.getPlugin().getTpaManager();
+    }
+
+    /**
+     * Handles a message of this server's own stream, where packets for one server are delivered.
+     * Runs on the Redis receiver thread.
+     *
+     * @param message the signed packet
+     */
+    public void handleStreamMessage(String message) {
+        Packet packet;
+        try {
+            packet = bus.codec().decode(message, settings.getSecret());
+        } catch (SecurityException e) {
+            LoggerUtils.logWarn("Rejected a Redis message on " + settings.getChannel() + ": " + e.getMessage());
+            return;
+        } catch (RuntimeException e) {
+            LoggerUtils.logException("PacketHandler#handleStreamMessage(" + settings.getChannel() + ")", e);
+            return;
+        }
+        handle(packet);
+    }
+
+    // A packet for one server goes to that server's stream, so it is delivered even if it is restarting.
+    private void publish(Packet packet) {
+        String destination = packet.destinationServer();
+        if (destination != null) {
+            bus.channel().sendTo(destination, bus.codec().encode(packet, settings.getSecret()));
+            return;
+        }
+        bus.publish(packet);
     }
 }

@@ -1,35 +1,44 @@
 # Database Configuration for GoldenTeleports
-# Available types: yaml, sqlite, h2, mysql, mongo
+# Available types: yaml, sqlite, h2, mysql, mariadb, mongo
 
 # Bumped whenever a release changes the shape of this file. The plugin compares it against the
 # version it expects and says so on startup when they differ, so a stale file is noticed then
 # rather than through whichever setting quietly stopped applying.
-config-version: 1
+config-version: 2
 
 # Current database type
 #
 # For cross-server homes/warps/spawn (multi-server in config.yml) every server must read and
-# write the same records, so only "mysql" and "mongo" work. The yaml, sqlite and h2 backends
+# write the same records, so only "mysql", "mariadb" and "mongo" work. The yaml, sqlite and h2 backends
 # store their data inside each server's own plugin folder, and each server would see a
 # different set of homes and warps.
 type: "yaml"
 
-# MySQL Configuration
+# Seconds to wait for the database when the server starts (1-60).
+connect-timeout: 10
+
+sqlite:
+  # File inside the plugin's data folder.
+  file: "database.db"
+
+h2:
+  # File inside the plugin's data folder, without extension.
+  file: "database"
+
+# Used by both mysql and mariadb.
 mysql:
   host: "localhost"
   port: 3306
   database: "goldenteleports"
   username: "root"
   password: "password"
-  useSSL: false
+  # Leave false only when the database is on this same machine.
+  use-ssl: false
   pool-size: 10
+  # Appended to the connection URL, e.g. "serverTimezone=UTC".
+  extra-parameters: ""
 
-# MongoDB Configuration
 mongo:
-  host: "localhost"
-  port: 27017
+  # A user or password with @ : / ? # must be percent-encoded in the URI.
+  uri: "mongodb://localhost:27017"
   database: "goldenteleports"
-  auth:
-    enabled: false
-    username: "admin"
-    password: "password"

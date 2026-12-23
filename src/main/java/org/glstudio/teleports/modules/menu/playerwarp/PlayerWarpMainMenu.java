@@ -38,6 +38,7 @@ public class PlayerWarpMainMenu extends Menu {
         super(plugin.getMenuManager(), viewer,
                 org.glstudio.nexus.utils.CC.t(new MenuConfig(plugin.getConfigManager().getPlayerWarpsMainMenu()).string("title", "&8Player Warps")),
                 new MenuConfig(plugin.getConfigManager().getPlayerWarpsMainMenu()).integer("size", 36));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsMainMenu()).filler());
         this.plugin = plugin;
         setAutoRefresh(true);
         load();

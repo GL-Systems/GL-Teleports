@@ -1,17 +1,15 @@
 package org.glstudio.teleports.modules.database.impl;
 
 import com.zaxxer.hikari.HikariDataSource;
-import org.glstudio.nexus.storage.DataSources;
-import org.glstudio.nexus.storage.PoolOptions;
 import org.glstudio.nexus.storage.SqlDialect;
 import org.glstudio.teleports.GTeleports;
+import org.glstudio.teleports.modules.database.DatabaseManager;
 import org.glstudio.teleports.modules.model.Home;
 import org.glstudio.teleports.modules.model.PlayerRef;
 import org.glstudio.teleports.modules.model.SpawnLocation;
 import org.glstudio.teleports.modules.model.StoredLocation;
 import org.glstudio.teleports.modules.model.Warp;
 
-import java.io.File;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -54,13 +52,7 @@ public class SQLiteProvider extends SqlProvider {
     public CompletableFuture<Void> initialize() {
         return run(() -> {
             try {
-                File dataFolder = new File(plugin.getDataFolder(), "data");
-                if (!dataFolder.exists()) {
-                    dataFolder.mkdirs();
-                }
-
-                dataSource = DataSources.create(DataSources.sqliteUrl(new File(dataFolder, "database.db")), null, null,
-                        PoolOptions.named("GL-Teleports-SQLite").maximumPoolSize(10));
+                dataSource = DatabaseManager.settings(plugin).openPool(plugin.getDataFolder());
 
                 createTables();
             } catch (Exception e) {

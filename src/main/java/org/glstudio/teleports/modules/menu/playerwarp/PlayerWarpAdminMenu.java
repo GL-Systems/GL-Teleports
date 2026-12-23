@@ -34,6 +34,7 @@ public class PlayerWarpAdminMenu extends PaginatedMenu<Button> {
         super(plugin.getMenuManager(), viewer,
                 CC.t(new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu()).string("title", "&8Player Warps - Admin")),
                 new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu()).integer("size", 54));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu()).filler());
         this.plugin = plugin;
         setAutoRefresh(true);
         load();

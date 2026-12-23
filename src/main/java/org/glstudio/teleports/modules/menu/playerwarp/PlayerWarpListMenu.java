@@ -9,10 +9,10 @@ import org.glstudio.nexus.modules.menu.button.Button;
 import org.glstudio.nexus.modules.menu.button.ButtonBuilder;
 import org.glstudio.nexus.modules.menu.button.ButtonPresets;
 import org.glstudio.nexus.modules.menu.config.MenuConfig;
-import org.glstudio.nexus.modules.menu.extra.ConfirmMenu;
 import org.glstudio.nexus.modules.menu.paginated.PaginatedMenu;
 import org.glstudio.nexus.utils.CC;
 import org.glstudio.teleports.GTeleports;
+import org.glstudio.teleports.modules.menu.Confirms;
 import org.glstudio.teleports.modules.menu.MenuItems;
 import org.glstudio.teleports.modules.model.PlayerWarp;
 import org.glstudio.teleports.modules.model.PlayerWarpCategory;
@@ -82,6 +82,7 @@ public class PlayerWarpListMenu extends PaginatedMenu<Button> {
     public PlayerWarpListMenu(GTeleports plugin, Player viewer, Mode mode, String query, Integer sponsorSlot) {
         super(plugin.getMenuManager(), viewer, title(plugin, mode, query),
                 new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu()).integer("size", 54));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu()).filler());
         this.plugin = plugin;
         this.mode = mode;
         this.query = query;
@@ -300,17 +301,10 @@ public class PlayerWarpListMenu extends PaginatedMenu<Button> {
                 "%hours%", plugin.getPlayerWarpSponsorManager().durationHours()
         };
 
-        ConfirmMenu.confirm(plugin.getMenuManager(), viewer,
-                MenuItems.apply(cfg.string("items.confirm-sponsor.title", "&8Sponsor?"), placeholders),
-                new ButtonBuilder().material(resolveIcon(warp)).name(warp.getName()).build(),
-                MenuItems.apply(cfg.string("items.confirm-sponsor.accept", "&a&lSPONSOR"), placeholders),
-                MenuItems.apply(cfg.file().getStringList("items.confirm-sponsor.accept-lore"), placeholders),
-                MenuItems.apply(cfg.string("items.confirm-sponsor.cancel", "&c&lCANCEL"), placeholders),
-                ButtonBuilder.of(Material.GRAY_STAINED_GLASS_PANE).name(" ").toItemStack(),
+        Confirms.open(plugin, viewer, cfg, "confirm-sponsor", resolveIcon(warp), placeholders,
                 () -> plugin.getPlayerWarpSponsorManager().sponsor(viewer, slotIndex, warp)
                         .thenRun(() -> Bukkit.getScheduler().runTask(plugin, () -> new PlayerWarpMainMenu(plugin, viewer).open())),
-                () -> new PlayerWarpListMenu(plugin, viewer, Mode.SPONSOR, null, slotIndex).open()
-        );
+                () -> new PlayerWarpListMenu(plugin, viewer, Mode.SPONSOR, null, slotIndex).open());
     }
 
     private Material resolveIcon(PlayerWarp warp) {

@@ -33,6 +33,7 @@ public class PlayerWarpCategoryMenu extends Menu {
         super(plugin.getMenuManager(), viewer,
                 CC.t(new MenuConfig(plugin.getConfigManager().getPlayerWarpsCategoriesMenu()).string("title." + (assignTarget == null ? "browse" : "assign"), "&8Categories")),
                 new MenuConfig(plugin.getConfigManager().getPlayerWarpsCategoriesMenu()).integer("size", 27));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsCategoriesMenu()).filler());
         this.plugin = plugin;
         this.assignTarget = assignTarget;
     }

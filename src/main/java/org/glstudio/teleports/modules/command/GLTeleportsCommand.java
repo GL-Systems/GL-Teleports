@@ -6,6 +6,7 @@ import org.bukkit.entity.Player;
 import org.glstudio.nexus.concurrent.Futures;
 import org.glstudio.nexus.modules.command.Command;
 import org.glstudio.nexus.modules.command.CommandManager;
+import org.glstudio.nexus.utils.DateFormats;
 import org.glstudio.teleports.GTeleports;
 import org.glstudio.teleports.common.config.MultiServerSettings;
 import org.glstudio.teleports.common.storage.redis.PlayerRegistry;
@@ -18,8 +19,8 @@ import org.glstudio.teleports.modules.model.DestinationLock;
 import org.glstudio.teleports.modules.model.TeleportRecord;
 import org.glstudio.teleports.modules.model.TeleportType;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 /**
@@ -128,12 +129,12 @@ public class GLTeleportsCommand extends Command {
             plugin.getMessages().send(sender, "history.header",
                     "{subject}", subject, "{count}", String.valueOf(records.size()));
 
-            SimpleDateFormat format = new SimpleDateFormat("dd/MM HH:mm");
+            DateTimeFormatter format = DateFormats.of(plugin.getConfigManager().getMainConfig().resolved(), "dates.date-time", "dd/MM HH:mm", ZoneId.systemDefault());
 
             for (TeleportRecord record : records) {
                 plugin.getMessages().send(sender,
                         record.crossedServers() ? "history.entry-cross" : "history.entry",
-                        "{date}", format.format(new Date(record.timestamp())),
+                        "{date}", DateFormats.format(format, record.timestamp()),
                         "{player}", record.playerName() == null ? "?" : record.playerName(),
                         "{type}", record.type().getConfigKey(),
                         "{destination}", record.destination() == null ? "-" : record.destination(),

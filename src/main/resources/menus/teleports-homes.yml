@@ -1,4 +1,4 @@
-config-version: 1
+config-version: 2
 
 # The /homes menu.
 #
@@ -10,6 +10,7 @@ config-version: 1
 # Turn the whole thing off with menus.enabled in config.yml — /homes then falls
 # back to the chat listing, which is also always available as /listhomes.
 
+# Any item, and the filler, can be turned off with "none" (for example: close: none).
 title: "&8Your Homes"
 size: 54
 
@@ -24,6 +25,11 @@ world-icons:
   world: GRASS_BLOCK
   world_nether: NETHERRACK
   world_the_end: END_STONE
+
+# Drawn in every slot without a button or an entry. "filler: none" turns it off.
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
 
 items:
   home:
@@ -80,11 +86,31 @@ items:
       - "&7and run &f/sethome <name>&7."
 
 # Shown when deleting a home. Coordinates cannot be recovered afterwards, which
-# is why this is a second screen rather than a one-click action.
+# is why this is a second screen rather than a one-click action. Closing it keeps the home.
 confirm:
   title: "&8Delete '%name%'?"
-  accept: "&c&lDELETE"
-  accept-lore:
-    - "&7This cannot be undone."
-    - "&7The coordinates will be lost."
-  cancel: "&a&lKEEP IT"
+  size: 27
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  items:
+    display:
+      slot: 13
+      # The home's own icon is used instead.
+      material: GRASS_BLOCK
+      name: "&a%name%"
+    confirm:
+      slot: 11
+      material: LIME_CONCRETE
+      name: "&c&lDELETE"
+      lore:
+        - "&7This cannot be undone."
+        - "&7The coordinates will be lost."
+    cancel:
+      slot: 15
+      material: RED_CONCRETE
+      name: "&a&lKEEP IT"
+  extra: {}
+
+# Decoration that never covers a button. Add as many as you like.
+extra: {}

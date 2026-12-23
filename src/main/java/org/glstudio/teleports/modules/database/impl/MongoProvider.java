@@ -1,7 +1,6 @@
 package org.glstudio.teleports.modules.database.impl;
 
 import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.BulkWriteOptions;
@@ -11,8 +10,10 @@ import com.mongodb.client.model.ReplaceOptions;
 import com.mongodb.client.model.Sorts;
 import com.mongodb.client.model.WriteModel;
 import org.bson.Document;
+import org.glstudio.nexus.storage.MongoConnector;
 import org.glstudio.nexus.utils.LoggerUtils;
 import org.glstudio.teleports.GTeleports;
+import org.glstudio.teleports.modules.database.DatabaseManager;
 import org.glstudio.teleports.modules.model.BackLocation;
 import org.glstudio.teleports.modules.model.DestinationLock;
 import org.glstudio.teleports.modules.model.Home;
@@ -76,28 +77,10 @@ public class MongoProvider extends AbstractProvider {
     public CompletableFuture<Void> initialize() {
         return run(() -> {
             try {
-                var dbConfig = plugin.getConfigManager().getDatabaseConfig();
-
-                String connectionString;
-                if (dbConfig.getBoolean("mongo.auth.enabled")) {
-                    connectionString = String.format(
-                            "mongodb://%s:%s@%s:%d/%s",
-                            dbConfig.getString("mongo.auth.username"),
-                            dbConfig.getString("mongo.auth.password"),
-                            dbConfig.getString("mongo.host"),
-                            dbConfig.getInt("mongo.port"),
-                            dbConfig.getString("mongo.database")
-                    );
-                } else {
-                    connectionString = String.format(
-                            "mongodb://%s:%d",
-                            dbConfig.getString("mongo.host"),
-                            dbConfig.getInt("mongo.port")
-                    );
-                }
-
-                mongoClient = MongoClients.create(connectionString);
-                database = mongoClient.getDatabase(dbConfig.getString("mongo.database"));
+                // The URI percent-encodes the user and password, which the old string concatenation did not.
+                MongoConnector.Handle handle = DatabaseManager.settings(plugin).connectMongo();
+                mongoClient = handle.client();
+                database = handle.database();
 
                 homesCollection = database.getCollection("homes");
                 warpsCollection = database.getCollection("warps");

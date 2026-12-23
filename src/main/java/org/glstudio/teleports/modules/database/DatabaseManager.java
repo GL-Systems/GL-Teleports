@@ -1,6 +1,8 @@
 package org.glstudio.teleports.modules.database;
 
 import lombok.Getter;
+import org.glstudio.nexus.storage.DatabaseSettings;
+import org.glstudio.nexus.storage.StorageDefaults;
 import org.glstudio.nexus.utils.LoggerUtils;
 import org.glstudio.teleports.GTeleports;
 import org.glstudio.teleports.modules.database.impl.*;
@@ -17,6 +19,9 @@ public class DatabaseManager {
     private final GTeleports plugin;
     @Getter
     private DatabaseProvider provider;
+
+    /** GL-Teleports' names: the goldenteleports database, and data/database.db or data/database for files. */
+    private static final StorageDefaults DEFAULTS = new StorageDefaults("GL-Teleports", "goldenteleports", "database", "");
 
     /**
      * Creates the manager.
@@ -39,7 +44,7 @@ public class DatabaseManager {
             case YAML -> provider = new YamlProvider(plugin);
             case SQLITE -> provider = new SQLiteProvider(plugin);
             case H2 -> provider = new H2Provider(plugin);
-            case MYSQL -> provider = new MySQLProvider(plugin);
+            case MYSQL, MARIADB -> provider = new MySQLProvider(plugin);
             case MONGO -> provider = new MongoProvider(plugin);
         }
 
@@ -62,5 +67,15 @@ public class DatabaseManager {
             }
             LoggerUtils.logSuccess("Database shut down successfully!");
         }
+    }
+
+    /**
+     * Reads the connection settings of {@code database.yml}.
+     *
+     * @param plugin the plugin
+     * @return the settings
+     */
+    public static DatabaseSettings settings(GTeleports plugin) {
+        return DatabaseSettings.read(plugin.getConfigManager().getDatabaseConfig().resolved(), DEFAULTS);
     }
 }

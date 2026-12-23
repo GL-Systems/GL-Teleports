@@ -1,4 +1,4 @@
-config-version: 1
+config-version: 2
 
 # Shared layout for every "list of player warps" screen: browse all, a category, search
 # results, favourites and "my warps". Only the title and the query differ between them.
@@ -21,6 +21,7 @@ config-version: 1
 #     slot: 44
 #     material: BLACK_STAINED_GLASS_PANE
 #     name: " "
+# Any item, and the filler, can be turned off with "none" (for example: close: none).
 title:
   all: "&8Player Warps"
   category: "&8Category: %category%"
@@ -31,6 +32,11 @@ title:
 
 size: 54
 content-slots: [0,1,2,3,4,5,6,7,8, 9,10,11,12,13,14,15,16,17, 18,19,20,21,22,23,24,25,26, 27,28,29,30,31,32,33,34,35, 36,37,38,39,40,41,42,43,44]
+
+# Drawn in every slot without a button or an entry. "filler: none" turns it off.
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
 
 items:
   warp:
@@ -81,13 +87,6 @@ items:
     name: "&eNext Page »"
     lore: []
 
-  confirm-sponsor:
-    title: "&8Sponsor '%name%'?"
-    accept: "&a&lSPONSOR"
-    accept-lore:
-      - "&7Costs &f%cost%&7 for &f%hours%h&7."
-    cancel: "&c&lCANCEL"
-
   back:
     slot: 47
     material: SPECTRAL_ARROW
@@ -99,3 +98,31 @@ items:
     material: BARRIER
     name: "&c&lClose"
     lore: []
+
+# The confirmation before sponsoring a slot. The display shows the warp's icon. Closing it cancels.
+confirm-sponsor:
+  title: "&8Sponsor '%name%'?"
+  size: 27
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  items:
+    display:
+      slot: 13
+      # The warp's icon is used instead when it has one.
+      material: GRASS_BLOCK
+      name: "%name%"
+    confirm:
+      slot: 11
+      material: LIME_CONCRETE
+      name: "&a&lSPONSOR"
+      lore:
+        - "&7Costs &f%cost%&7 for &f%hours%h&7."
+    cancel:
+      slot: 15
+      material: RED_CONCRETE
+      name: "&c&lCANCEL"
+  extra: {}
+
+# Decoration that never covers a button. Add as many as you like.
+extra: {}

@@ -23,6 +23,7 @@ public enum DatabaseType {
      * Mysql.
      */
     MYSQL("mysql"),
+    MARIADB("mariadb"),
     /**
      * Mongo.
      */
@@ -38,7 +39,7 @@ public enum DatabaseType {
      * Tells whether several servers can share this backend.
      */
     public boolean isShared() {
-        return this == MYSQL || this == MONGO;
+        return this == MYSQL || this == MARIADB || this == MONGO;
     }
 
     /**

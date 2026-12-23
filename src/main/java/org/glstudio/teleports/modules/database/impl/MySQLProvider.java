@@ -2,10 +2,9 @@ package org.glstudio.teleports.modules.database.impl;
 
 import com.zaxxer.hikari.HikariDataSource;
 import org.glstudio.nexus.storage.ConnectionHints;
-import org.glstudio.nexus.storage.DataSources;
-import org.glstudio.nexus.storage.PoolOptions;
 import org.glstudio.nexus.storage.SqlDialect;
 import org.glstudio.teleports.GTeleports;
+import org.glstudio.teleports.modules.database.DatabaseManager;
 import org.glstudio.teleports.modules.model.Home;
 import org.glstudio.teleports.modules.model.PlayerRef;
 import org.glstudio.teleports.modules.model.SpawnLocation;
@@ -60,13 +59,7 @@ public class MySQLProvider extends SqlProvider {
     public CompletableFuture<Void> initialize() {
         return run(() -> {
             try {
-                var dbConfig = plugin.getConfigManager().getDatabaseConfig();
-
-                                dataSource = DataSources.create(
-                        DataSources.mysqlUrl(dbConfig.getString("mysql.host"), dbConfig.getInt("mysql.port"),
-                                dbConfig.getString("mysql.database"), dbConfig.getBoolean("mysql.useSSL")),
-                        dbConfig.getString("mysql.username"), dbConfig.getString("mysql.password"),
-                        PoolOptions.named("GL-Teleports-MySQL").maximumPoolSize(dbConfig.getInt("mysql.pool-size", 10)));
+                dataSource = DatabaseManager.settings(plugin).openPool(plugin.getDataFolder());
 
                 createTables();
             } catch (Exception e) {
