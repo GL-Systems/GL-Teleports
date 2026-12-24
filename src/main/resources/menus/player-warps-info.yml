@@ -68,13 +68,13 @@ items:
       - "&eClick to open"
 
   back:
-    slot: 0
+    slot: 22
     material: SPECTRAL_ARROW
     name: "&7« Back"
     lore: []
 
   close:
-    slot: 8
+    slot: 26
     material: BARRIER
     name: "&c&lClose"
     lore: []

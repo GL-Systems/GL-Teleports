@@ -138,7 +138,7 @@ items:
     cancel: "&c&lCANCEL"
 
   back:
-    slot: 36
+    slot: 40
     material: SPECTRAL_ARROW
     name: "&7« Back"
     lore: []

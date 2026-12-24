@@ -68,7 +68,7 @@ items:
       - "&7Nothing to show here yet."
 
   info:
-    slot: 49
+    slot: 52
     material: BOOK
     name: "&e&lPlayer Warps"
     lore:
@@ -76,25 +76,25 @@ items:
       - "&7Page: &f%page%&7/&f%pages%"
 
   previous-page:
-    slot: 45
+    slot: 48
     material: ARROW
     name: "&e« Previous Page"
     lore: []
 
   next-page:
-    slot: 53
+    slot: 50
     material: ARROW
     name: "&eNext Page »"
     lore: []
 
   back:
-    slot: 47
+    slot: 49
     material: SPECTRAL_ARROW
     name: "&7« Back"
     lore: []
 
   close:
-    slot: 48
+    slot: 53
     material: BARRIER
     name: "&c&lClose"
     lore: []

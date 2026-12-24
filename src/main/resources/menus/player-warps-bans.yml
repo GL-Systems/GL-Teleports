@@ -39,13 +39,13 @@ items:
       - "&eClick to ban someone"
 
   info:
-    slot: 49
+    slot: 48
     material: BOOK
     name: "&eBans"
     lore: ["&7Entries: &f%count%"]
 
   back:
-    slot: 48
+    slot: 49
     material: SPECTRAL_ARROW
     name: "&7« Back"
     lore: []

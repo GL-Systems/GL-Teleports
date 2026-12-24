@@ -29,7 +29,7 @@ items:
     lore: []
 
   back:
-    slot: 48
+    slot: 49
     material: SPECTRAL_ARROW
     name: "&7« Back"
     lore: []

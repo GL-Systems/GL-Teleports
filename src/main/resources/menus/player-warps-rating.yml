@@ -43,7 +43,7 @@ items:
     lore: ["&eClick to rate 5 stars"]
 
   back:
-    slot: 18
+    slot: 22
     material: SPECTRAL_ARROW
     name: "&7« Back"
     lore: []
