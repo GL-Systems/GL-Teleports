@@ -124,6 +124,9 @@ items:
     lore:
       - "&eClick to delete"
 
+  # The two confirmations below only take their texts. Give one an "items" section and it becomes a whole
+  # dialog like confirm-sponsor in player-warps-list.yml: title, size, filler, items.display, items.confirm,
+  # items.cancel and extra.
   confirm-delete:
     title: "&8Delete '%name%'?"
     accept: "&c&lDELETE"

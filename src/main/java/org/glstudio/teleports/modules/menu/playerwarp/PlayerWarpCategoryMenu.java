@@ -16,6 +16,7 @@ import org.glstudio.teleports.modules.model.PlayerWarpCategory;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -69,13 +70,19 @@ public class PlayerWarpCategoryMenu extends Menu {
             }
 
             int slot = slots.get(index++);
-            Object[] placeholders = {"%name%", category.displayName(), "%description%", category.description()};
+            // %plain_name% and %upper_name% drop the display name's colours, so the menu file can style the name.
+            String plainName = CC.strip(category.displayName());
+            Object[] placeholders = {"%name%", category.displayName(), "%plain_name%", plainName,
+                    "%upper_name%", plainName.toUpperCase(Locale.ROOT), "%description%", category.description()};
 
             Material material = ButtonBuilder.parseMaterial(category.icon(), Material.PAPER,
                     "player-warps.yml categories." + category.id());
 
             ButtonBuilder builder = cfg.builder("items.category").material(material);
-            builder.name(MenuItems.apply(category.displayName()));
+            if (category.customModelData() > 0) {
+                builder.customModelData(category.customModelData());
+            }
+            builder.name(MenuItems.apply(cfg.name("items.category", "%name%"), placeholders));
             builder.lore(MenuItems.apply(cfg.lore("items.category"), placeholders));
 
             builder.onClickSimple(assignTarget == null

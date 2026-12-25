@@ -132,6 +132,7 @@ public class PlayerWarpManagersMenu extends PaginatedMenu<Button> {
         cfg.put(buttons, "items.add", () -> promptAdd(viewer));
         cfg.put(buttons, "items.back", () -> new PlayerWarpManageMenu(plugin, viewer, warp).open());
         cfg.put(buttons, "items.close", viewer::closeInventory);
+        cfg.putExtras(buttons, "extra");
 
         return buttons;
     }

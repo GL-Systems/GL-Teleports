@@ -76,6 +76,7 @@ sponsored:
 # Categories a warp may be filed under, browsable from the categories menu. Fully your own -
 # add, rename, re-icon or delete entries freely; a warp whose category disappears just falls back
 # to "no category" rather than breaking. Assign one to a warp with /pw category set <warp> <id>.
+# "slot" is the order in the categories menu. An entry can also take "custom-model-data" for its icon.
 categories:
   default:
     display-name: "&7General"

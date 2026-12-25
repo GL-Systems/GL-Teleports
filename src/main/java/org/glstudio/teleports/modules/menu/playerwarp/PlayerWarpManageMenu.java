@@ -13,6 +13,7 @@ import org.glstudio.nexus.modules.menu.extra.ConfirmMenu;
 import org.glstudio.nexus.utils.CC;
 import org.glstudio.teleports.GTeleports;
 import org.glstudio.teleports.core.util.Permissions;
+import org.glstudio.teleports.modules.menu.Confirms;
 import org.glstudio.teleports.modules.menu.MenuItems;
 import org.glstudio.teleports.modules.model.PlayerWarp;
 import org.glstudio.teleports.modules.model.PlayerWarpCategory;
@@ -202,8 +203,18 @@ public class PlayerWarpManageMenu extends Menu {
                 () -> reopen(viewer));
     }
 
+    /**
+     * Asks before moving the warp here. With an {@code items} section, {@code items.confirm-reset} is a whole dialog
+     * like the other confirmations; otherwise only its texts are read, as before.
+     */
     private void confirmReset(Player viewer, Object[] placeholders) {
         MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsManageMenu());
+        Runnable onConfirm = () -> Futures.log(plugin.getPlayerWarpManager().resetLocation(viewer, warp.getName())
+                .thenRun(() -> reopen(viewer)), "PlayerWarpManageMenu#reset");
+        if (cfg.has("items.confirm-reset.items")) {
+            Confirms.open(plugin, viewer, cfg, "items.confirm-reset", null, placeholders, onConfirm, () -> reopen(viewer));
+            return;
+        }
 
         ConfirmMenu.confirm(plugin.getMenuManager(), viewer,
                 MenuItems.apply(cfg.string("items.confirm-reset.title", "&8Move here?"), placeholders),
@@ -212,14 +223,24 @@ public class PlayerWarpManageMenu extends Menu {
                 MenuItems.apply(cfg.file().getStringList("items.confirm-reset.accept-lore"), placeholders),
                 MenuItems.apply(cfg.string("items.confirm-reset.cancel", "&c&lCANCEL"), placeholders),
                 ButtonBuilder.of(Material.GRAY_STAINED_GLASS_PANE).name(" ").toItemStack(),
-                () -> Futures.log(plugin.getPlayerWarpManager().resetLocation(viewer, warp.getName())
-                        .thenRun(() -> reopen(viewer)), "PlayerWarpManageMenu#reset"),
+                onConfirm,
                 () -> reopen(viewer)
         );
     }
 
+    /**
+     * Asks before deleting the warp. With an {@code items} section, {@code items.confirm-delete} is a whole dialog
+     * (title, size, filler, display, confirm, cancel, extra) like the other confirmations; otherwise only its texts
+     * are read, as before.
+     */
     private void confirmDelete(Player viewer, Object[] placeholders) {
         MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsManageMenu());
+        Runnable onConfirm = () -> plugin.getPlayerWarpManager().removeWarp(viewer, warp.getName())
+                .thenRun(() -> Bukkit.getScheduler().runTask(plugin, () -> viewer.closeInventory()));
+        if (cfg.has("items.confirm-delete.items")) {
+            Confirms.open(plugin, viewer, cfg, "items.confirm-delete", null, placeholders, onConfirm, () -> reopen(viewer));
+            return;
+        }
 
         ConfirmMenu.confirm(plugin.getMenuManager(), viewer,
                 MenuItems.apply(cfg.string("items.confirm-delete.title", "&8Delete?"), placeholders),
@@ -228,8 +249,7 @@ public class PlayerWarpManageMenu extends Menu {
                 MenuItems.apply(cfg.file().getStringList("items.confirm-delete.accept-lore"), placeholders),
                 MenuItems.apply(cfg.string("items.confirm-delete.cancel", "&a&lKEEP IT"), placeholders),
                 ButtonBuilder.of(Material.GRAY_STAINED_GLASS_PANE).name(" ").toItemStack(),
-                () -> plugin.getPlayerWarpManager().removeWarp(viewer, warp.getName())
-                        .thenRun(() -> Bukkit.getScheduler().runTask(plugin, () -> viewer.closeInventory())),
+                onConfirm,
                 () -> reopen(viewer)
         );
     }

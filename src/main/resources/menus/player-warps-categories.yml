@@ -20,7 +20,10 @@ filler:
   name: " "
 
 items:
+  # One per category of player-warps.yml, in content-slots. The name takes %name% (the category's display-name),
+  # %plain_name% (without its colours) and %upper_name% (without colours, in capitals); the lore %description%.
   category:
+    name: "%name%"
     lore:
       - "&7%description%"
       - ""

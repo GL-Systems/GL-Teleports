@@ -44,7 +44,8 @@ public class PlayerWarpCategoryRegistry {
                         section.getString(path + "display-name", id),
                         section.getString(path + "icon", "PAPER"),
                         section.getInt(path + "slot", 0),
-                        section.getString(path + "description", "")));
+                        section.getString(path + "description", ""),
+                        section.getInt(path + "custom-model-data", 0)));
             }
         }
 
