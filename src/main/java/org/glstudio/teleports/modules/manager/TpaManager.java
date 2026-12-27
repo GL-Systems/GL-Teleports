@@ -354,11 +354,30 @@ public class TpaManager {
      * Switches receiving requests on or off.
      */
     public void toggleTpa(Player player) {
-        boolean enabled = tpaToggle.getOrDefault(player.getUniqueId(), false);
-        tpaToggle.put(player.getUniqueId(), !enabled);
+        boolean blocked = !isTpaBlocked(player.getUniqueId());
+        setTpaBlocked(player, blocked);
+        plugin.getMessages().send(player, blocked ? "tpa.disabled" : "tpa.enabled");
+    }
 
-        plugin.getMessages().send(player, !enabled ? "tpa.disabled" : "tpa.enabled");
-        plugin.getPlayerSettings().setTpaBlocked(player.getUniqueId(), !enabled);
+    /**
+     * Returns whether a player turned teleport requests off.
+     *
+     * @param uuid the player
+     * @return {@code true} if requests are off
+     */
+    public boolean isTpaBlocked(UUID uuid) {
+        return tpaToggle.getOrDefault(uuid, false);
+    }
+
+    /**
+     * Turns a player's teleport requests off or on and saves it, without a message.
+     *
+     * @param player  the player
+     * @param blocked {@code true} to refuse requests
+     */
+    public void setTpaBlocked(Player player, boolean blocked) {
+        applyStoredToggle(player.getUniqueId(), blocked);
+        plugin.getPlayerSettings().setTpaBlocked(player.getUniqueId(), blocked);
     }
 
     /**
@@ -458,12 +477,12 @@ public class TpaManager {
                 "{player}", requesterName,
                 "{server}", String.valueOf(request.getRequesterServer()),
                 "{time}", String.valueOf(requestTimeout(request.getType())),
-                "{direction}", plugin.getMessages().raw(request.getType() == TpaRequest.TpaType.TPA
-                        ? "tpa.direction-to-you" : "tpa.direction-to-them"));
+                "{direction}", plugin.getMessages().raw(target, request.getType() == TpaRequest.TpaType.TPA
+                        ? "tpa.direction-to-you" : "tpa.direction-to-them", ""));
 
-        Component accept = plugin.getMessages().component("tpa.button-accept")
+        Component accept = plugin.getMessages().component(target, "tpa.button-accept")
                 .clickEvent(ClickEvent.runCommand("/tpaccept " + requesterName));
-        Component deny = plugin.getMessages().component("tpa.button-deny")
+        Component deny = plugin.getMessages().component(target, "tpa.button-deny")
                 .clickEvent(ClickEvent.runCommand("/tpdeny " + requesterName));
 
         target.sendMessage(Component.text("  ").append(accept).append(Component.text(" ")).append(deny));

@@ -32,9 +32,9 @@ public class PlayerWarpAdminMenu extends PaginatedMenu<Button> {
      */
     public PlayerWarpAdminMenu(GTeleports plugin, Player viewer) {
         super(plugin.getMenuManager(), viewer,
-                CC.t(new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu()).string("title", "&8Player Warps - Admin")),
-                new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu()).integer("size", 54));
-        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu()).filler());
+                CC.t(new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu().of(viewer)).string("title", "&8Player Warps - Admin")),
+                new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu().of(viewer)).integer("size", 54));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu().of(viewer)).filler());
         this.plugin = plugin;
         setAutoRefresh(true);
         load();
@@ -56,7 +56,7 @@ public class PlayerWarpAdminMenu extends PaginatedMenu<Button> {
 
     @Override
     protected List<Integer> getContentSlots() {
-        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu()).intList("content-slots");
+        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu().of(viewer)).intList("content-slots");
     }
 
     @Override
@@ -66,7 +66,7 @@ public class PlayerWarpAdminMenu extends PaginatedMenu<Button> {
             return List.of();
         }
 
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu().of(viewer));
         List<Button> items = new ArrayList<>(current.size());
 
         for (PlayerWarp warp : current) {
@@ -97,17 +97,17 @@ public class PlayerWarpAdminMenu extends PaginatedMenu<Button> {
         if (loading) {
             return ButtonPresets.loading("&eLoading...", "&7Please wait");
         }
-        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu()).builder("items.empty").build();
+        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu().of(viewer)).builder("items.empty").build();
     }
 
     @Override
     protected int getEmptySlot(Player viewer) {
-        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu()).slot("items.empty");
+        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu().of(viewer)).slot("items.empty");
     }
 
     @Override
     protected Map<Integer, Button> getStaticButtons(Player viewer, int currentPage, int maxPage) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsAdminMenu().of(viewer));
         Map<Integer, Button> buttons = new HashMap<>();
 
         int infoSlot = cfg.slot("items.info");

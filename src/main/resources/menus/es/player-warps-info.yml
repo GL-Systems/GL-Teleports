@@ -1,0 +1,83 @@
+config-version: 2
+
+# A single player warp's preview screen - reached by right-clicking it in any list.
+#
+# Every item takes slot/material/amount/name/lore/glow/custom-model-data/item-flags, and an EXTRA
+# section of purely decorative extra items is supported the same way - see the top of
+# player-warps-list.yml for the full explanation and examples.
+# Any item, and the filler, can be turned off with "none" (for example: close: none).
+title: "&8%name%"
+size: 27
+
+# Drawn in every slot without a button or an entry. "filler: none" turns it off.
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+
+items:
+  display:
+    slot: 13
+    material: GRASS_BLOCK
+    name: "&a&l%name%"
+    lore:
+      - "&7Dueño: &f%owner%"
+      - "&7Mundo: &f%world%"
+      - "&7Categoría: &f%category%"
+      - "&7Valoración: &f%rating% &7(%rating-count% valoraciones)"
+      - "&7Favorito de: &f%favourites%"
+      - ""
+      - "&7%description%"
+      - ""
+      - "&7Coste: &f%cost%"
+      - "%status%"
+
+  teleport:
+    slot: 11
+    material: ENDER_PEARL
+    name: "&a&lTeletransportarse"
+    lore:
+      - "&eClic para ir aquí"
+
+  favourite-on:
+    slot: 15
+    material: NETHER_STAR
+    name: "&d&lEn favoritos"
+    lore:
+      - "&7Clic para quitarlo de favoritos"
+
+  favourite-off:
+    slot: 15
+    material: GRAY_DYE
+    name: "&7Favorito"
+    lore:
+      - "&7Clic para añadirlo a favoritos"
+
+  rate:
+    slot: 20
+    material: PAPER
+    name: "&e&lValorar este warp"
+    lore:
+      - "&eClic para valorar"
+
+  manage:
+    slot: 24
+    material: ANVIL
+    name: "&6&lGestionar"
+    lore:
+      - "&7Puedes gestionar este warp."
+      - "&eClic para abrir"
+
+  back:
+    slot: 22
+    material: SPECTRAL_ARROW
+    name: "&7« Volver"
+    lore: []
+
+  close:
+    slot: 26
+    material: BARRIER
+    name: "&c&lCerrar"
+    lore: []
+
+# Decoration that never covers a button. Add as many as you like.
+extra: {}

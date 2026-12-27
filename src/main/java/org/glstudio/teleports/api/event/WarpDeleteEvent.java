@@ -36,7 +36,7 @@ public class WarpDeleteEvent extends PlayerEvent implements Cancellable {
     /**
      * Shown to the player when a handler cancels; {@code null} says nothing.
      *
-     * <p>Literal text, not a language.yml key. MiniMessage markup works.
+     * <p>Literal text, not a language file key. MiniMessage markup works.
      */
     @Setter
     private String cancelMessage;

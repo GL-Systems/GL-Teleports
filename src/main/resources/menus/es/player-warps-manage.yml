@@ -1,0 +1,156 @@
+config-version: 2
+
+# The owner/manager hub for a single warp - also what /pw settings <warp> opens directly.
+#
+# Every item takes slot/material/amount/name/lore/glow/custom-model-data/item-flags, and an EXTRA
+# section of purely decorative extra items is supported the same way - see the top of
+# player-warps-list.yml for the full explanation and examples.
+# Any item, and the filler, can be turned off with "none" (for example: close: none).
+title: "&8Gestionar: %name%"
+size: 45
+
+# Drawn in every slot without a button or an entry. "filler: none" turns it off.
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+
+items:
+  description:
+    slot: 10
+    material: WRITABLE_BOOK
+    name: "&e&lDescripción"
+    lore:
+      - "&7Ahora: &f%description%"
+      - ""
+      - "&eClic para editar"
+
+  icon:
+    slot: 11
+    material: ITEM_FRAME
+    name: "&e&lIcono"
+    lore:
+      - "&7Ahora: &f%icon%"
+      - ""
+      - "&eClic para cambiar"
+
+  category:
+    slot: 12
+    material: CHEST
+    name: "&6&lCategoría"
+    lore:
+      - "&7Ahora: &f%category%"
+      - ""
+      - "&eClic para cambiar"
+
+  cost:
+    slot: 13
+    material: GOLD_INGOT
+    name: "&6&lCoste"
+    lore:
+      - "&7Ahora: &f%cost%"
+      - ""
+      - "&eClic para cambiar"
+      - "&7Clic derecho para quitar"
+
+  lock:
+    slot: 14
+    material: TRIPWIRE_HOOK
+    name: "&c&lCerrar warp"
+    lore:
+      - "&7Estado: &f%lock-status%"
+      - ""
+      - "&eClic para cambiar"
+
+  password:
+    slot: 15
+    material: TRIPWIRE_HOOK
+    name: "&6&lContraseña"
+    lore:
+      - "&7Estado: &f%password-status%"
+      - ""
+      - "&eClic para poner"
+      - "&7Clic derecho para quitar"
+
+  whitelist:
+    slot: 19
+    material: PAPER
+    name: "&e&lLista blanca"
+    lore:
+      - "&7Estado: &f%whitelist-status%"
+      - ""
+      - "&eClic para gestionar"
+
+  bans:
+    slot: 20
+    material: IRON_BARS
+    name: "&c&lBaneos"
+    lore:
+      - "&eClic para gestionar"
+
+  managers:
+    slot: 21
+    material: IRON_CHESTPLATE
+    name: "&b&lGestores"
+    lore:
+      - "&7Solo para staff."
+      - "&eClic para gestionar"
+
+  transfer:
+    slot: 22
+    material: NAME_TAG
+    name: "&d&lTraspasar propiedad"
+    lore:
+      - "&eClic para traspasar"
+
+  rename:
+    slot: 23
+    material: OAK_SIGN
+    name: "&e&lRenombrar"
+    lore:
+      - "&eClic para renombrar"
+
+  reset:
+    slot: 24
+    material: COMPASS
+    name: "&a&lMover aquí"
+    lore:
+      - "&7Mueve este warp a tu posición actual."
+      - "&eClic para confirmar"
+
+  delete:
+    slot: 25
+    material: BARRIER
+    name: "&c&lBorrar warp"
+    lore:
+      - "&eClic para borrar"
+
+  # The two confirmations below only take their texts. Give one an "items" section and it becomes a whole
+  # dialog like confirm-sponsor in player-warps-list.yml: title, size, filler, items.display, items.confirm,
+  # items.cancel and extra.
+  confirm-delete:
+    title: "&8¿Borrar '%name%'?"
+    accept: "&c&lDELETE"
+    accept-lore:
+      - "&7No se puede deshacer."
+    cancel: "&a&lCONSERVARLO"
+
+  confirm-reset:
+    title: "&8¿Mover '%name%' aquí?"
+    accept: "&a&lMOVE"
+    accept-lore: []
+    cancel: "&c&lCANCEL"
+
+  back:
+    slot: 40
+    material: SPECTRAL_ARROW
+    name: "&7« Volver"
+    lore: []
+
+  close:
+    slot: 44
+    material: BARRIER
+    name: "&c&lCerrar"
+    lore: []
+
+# Decoration that never covers a button. Add as many as you like.
+extra: {}

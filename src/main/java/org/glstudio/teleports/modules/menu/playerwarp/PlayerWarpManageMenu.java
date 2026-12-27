@@ -33,9 +33,9 @@ public class PlayerWarpManageMenu extends Menu {
      */
     public PlayerWarpManageMenu(GTeleports plugin, Player viewer, PlayerWarp warp) {
         super(plugin.getMenuManager(), viewer,
-                CC.t(MenuItems.apply(new MenuConfig(plugin.getConfigManager().getPlayerWarpsManageMenu()).string("title", "&8Manage: %name%"), "%name%", warp.getName())),
-                new MenuConfig(plugin.getConfigManager().getPlayerWarpsManageMenu()).integer("size", 45));
-        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsManageMenu()).filler());
+                CC.t(MenuItems.apply(new MenuConfig(plugin.getConfigManager().getPlayerWarpsManageMenu().of(viewer)).string("title", "&8Manage: %name%"), "%name%", warp.getName())),
+                new MenuConfig(plugin.getConfigManager().getPlayerWarpsManageMenu().of(viewer)).integer("size", 45));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsManageMenu().of(viewer)).filler());
         this.plugin = plugin;
         this.warp = warp;
     }
@@ -49,7 +49,7 @@ public class PlayerWarpManageMenu extends Menu {
     }
 
     private Map<Integer, Button> getButtons(Player viewer) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsManageMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsManageMenu().of(viewer));
         Map<Integer, Button> buttons = new HashMap<>();
 
         Object[] placeholders = {
@@ -57,7 +57,7 @@ public class PlayerWarpManageMenu extends Menu {
                 "%description%", warp.getDescription() == null ? "-" : warp.getDescription(),
                 "%icon%", warp.getIcon() == null ? "default" : warp.getIcon(),
                 "%category%", categoryName(),
-                "%cost%", warp.isFree() ? plugin.getMessages().raw("placeholders.free")
+                "%cost%", warp.isFree() ? plugin.getMessages().raw(viewer, "placeholders.free", "")
                         : plugin.getEconomyManager().formatCost(warp.getCost()),
                 "%lock-status%", warp.isLocked() ? "&clocked" : "&aunlocked",
                 "%password-status%", warp.hasPassword() ? "&6set" : "&7none",
@@ -155,7 +155,7 @@ public class PlayerWarpManageMenu extends Menu {
     private void promptDescription(Player viewer) {
         viewer.closeInventory();
         plugin.getChatPrompts().request(viewer,
-                MenuItems.prompt(plugin, "player-warp.prompts.description", "{name}", warp.getName()),
+                MenuItems.prompt(plugin, viewer, "player-warp.prompts.description", "{name}", warp.getName()),
                 text -> Futures.log(plugin.getPlayerWarpManager().setDescription(viewer, warp.getName(), text)
                         .thenRun(() -> reopen(viewer)), "PlayerWarpManageMenu#desc"),
                 () -> reopen(viewer));
@@ -164,7 +164,7 @@ public class PlayerWarpManageMenu extends Menu {
     private void promptIcon(Player viewer) {
         viewer.closeInventory();
         plugin.getChatPrompts().request(viewer,
-                MenuItems.prompt(plugin, "player-warp.prompts.icon", "{name}", warp.getName()),
+                MenuItems.prompt(plugin, viewer, "player-warp.prompts.icon", "{name}", warp.getName()),
                 text -> Futures.log(plugin.getPlayerWarpManager().setIcon(viewer, warp.getName(), text)
                         .thenRun(() -> reopen(viewer)), "PlayerWarpManageMenu#icon"),
                 () -> reopen(viewer));
@@ -173,7 +173,7 @@ public class PlayerWarpManageMenu extends Menu {
     private void promptCost(Player viewer) {
         viewer.closeInventory();
         plugin.getChatPrompts().request(viewer,
-                MenuItems.prompt(plugin, "player-warp.prompts.cost", "{name}", warp.getName()), text -> {
+                MenuItems.prompt(plugin, viewer, "player-warp.prompts.cost", "{name}", warp.getName()), text -> {
             try {
                 double cost = Double.parseDouble(text.trim());
                 Futures.log(plugin.getPlayerWarpManager().setCost(viewer, warp.getName(), cost)
@@ -188,7 +188,7 @@ public class PlayerWarpManageMenu extends Menu {
     private void promptPassword(Player viewer) {
         viewer.closeInventory();
         plugin.getChatPrompts().request(viewer,
-                MenuItems.prompt(plugin, "player-warp.prompts.password", "{name}", warp.getName()),
+                MenuItems.prompt(plugin, viewer, "player-warp.prompts.password", "{name}", warp.getName()),
                 text -> Futures.log(plugin.getPlayerWarpManager().setPassword(viewer, warp.getName(), text)
                         .thenRun(() -> reopen(viewer)), "PlayerWarpManageMenu#password"),
                 () -> reopen(viewer));
@@ -197,7 +197,7 @@ public class PlayerWarpManageMenu extends Menu {
     private void promptRename(Player viewer) {
         viewer.closeInventory();
         plugin.getChatPrompts().request(viewer,
-                MenuItems.prompt(plugin, "player-warp.prompts.rename", "{name}", warp.getName()),
+                MenuItems.prompt(plugin, viewer, "player-warp.prompts.rename", "{name}", warp.getName()),
                 text -> Futures.log(plugin.getPlayerWarpManager().renameWarp(viewer, warp.getName(), text)
                         .thenRun(() -> reopen(viewer)), "PlayerWarpManageMenu#rename"),
                 () -> reopen(viewer));
@@ -208,7 +208,7 @@ public class PlayerWarpManageMenu extends Menu {
      * like the other confirmations; otherwise only its texts are read, as before.
      */
     private void confirmReset(Player viewer, Object[] placeholders) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsManageMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsManageMenu().of(viewer));
         Runnable onConfirm = () -> Futures.log(plugin.getPlayerWarpManager().resetLocation(viewer, warp.getName())
                 .thenRun(() -> reopen(viewer)), "PlayerWarpManageMenu#reset");
         if (cfg.has("items.confirm-reset.items")) {
@@ -234,7 +234,7 @@ public class PlayerWarpManageMenu extends Menu {
      * are read, as before.
      */
     private void confirmDelete(Player viewer, Object[] placeholders) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsManageMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsManageMenu().of(viewer));
         Runnable onConfirm = () -> plugin.getPlayerWarpManager().removeWarp(viewer, warp.getName())
                 .thenRun(() -> Bukkit.getScheduler().runTask(plugin, () -> viewer.closeInventory()));
         if (cfg.has("items.confirm-delete.items")) {

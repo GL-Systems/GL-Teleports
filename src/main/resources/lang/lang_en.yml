@@ -276,7 +276,7 @@ player-warp:
     ban-add: "Player to ban from '{name}'"
     ban-reason: "Reason for banning {player} (or 'skip')"
     managers-add: "Player to add as a manager of '{name}'"
-    search: "Search term for player warps"
+    search: "Please type your search in chat, or <white>cancel</white>. For example: <white>shop</white> or part of a warp's name"
     rating-comment: "Type a short comment for your {stars}-star rating, or 'skip'"
 
   list:

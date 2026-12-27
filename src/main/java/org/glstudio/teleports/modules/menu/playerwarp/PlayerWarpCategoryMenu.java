@@ -32,9 +32,9 @@ public class PlayerWarpCategoryMenu extends Menu {
      */
     public PlayerWarpCategoryMenu(GTeleports plugin, Player viewer, PlayerWarp assignTarget) {
         super(plugin.getMenuManager(), viewer,
-                CC.t(new MenuConfig(plugin.getConfigManager().getPlayerWarpsCategoriesMenu()).string("title." + (assignTarget == null ? "browse" : "assign"), "&8Categories")),
-                new MenuConfig(plugin.getConfigManager().getPlayerWarpsCategoriesMenu()).integer("size", 27));
-        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsCategoriesMenu()).filler());
+                CC.t(new MenuConfig(plugin.getConfigManager().getPlayerWarpsCategoriesMenu().of(viewer)).string("title." + (assignTarget == null ? "browse" : "assign"), "&8Categories")),
+                new MenuConfig(plugin.getConfigManager().getPlayerWarpsCategoriesMenu().of(viewer)).integer("size", 27));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsCategoriesMenu().of(viewer)).filler());
         this.plugin = plugin;
         this.assignTarget = assignTarget;
     }
@@ -48,7 +48,7 @@ public class PlayerWarpCategoryMenu extends Menu {
     }
 
     private Map<Integer, Button> getButtons(Player viewer) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsCategoriesMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsCategoriesMenu().of(viewer));
         Map<Integer, Button> buttons = new HashMap<>();
 
         List<Integer> slots = cfg.intList("content-slots");

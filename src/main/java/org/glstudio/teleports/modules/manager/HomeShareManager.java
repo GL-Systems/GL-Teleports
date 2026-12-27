@@ -1,5 +1,6 @@
 package org.glstudio.teleports.modules.manager;
 
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.glstudio.nexus.concurrent.Futures;
 import org.glstudio.teleports.GTeleports;
@@ -7,6 +8,7 @@ import org.glstudio.teleports.core.util.TeleportNames;
 import org.glstudio.teleports.modules.model.Home;
 import org.glstudio.teleports.modules.model.HomeShare;
 import org.glstudio.teleports.modules.model.PlayerRef;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.UUID;
@@ -159,12 +161,13 @@ public class HomeShareManager {
      * Describes how long a share has left: the {@code share.permanent} text, or the largest whole unit
      * left (days, hours, minutes or seconds).
      *
-     * @param share the share
+     * @param viewer who reads it, in their language
+     * @param share  the share
      * @return the text
      */
-    public String describeExpiry(HomeShare share) {
+    public String describeExpiry(@Nullable CommandSender viewer, HomeShare share) {
         if (share.isPermanent()) {
-            return plugin.getMessages().raw("share.permanent");
+            return plugin.getMessages().raw(viewer, "share.permanent", "");
         }
 
         long seconds = share.remainingSeconds();

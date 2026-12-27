@@ -6,6 +6,10 @@
 # rather than through whichever setting quietly stopped applying.
 config-version: 1
 
+# Language of the messages (lang/lang_<code>.yml) and menus: a code such as en or es, or
+# "player" to give each player their own (chosen in GL-Settings, or their game's language).
+lang: en
+
 # Cross-server homes, warps and spawn.
 #
 # Every home and warp is saved with the name of the server it was created on, and the network

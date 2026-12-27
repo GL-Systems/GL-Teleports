@@ -59,12 +59,12 @@ public class TeleportsExpansion extends NexusExpansion {
             case "homes_limit" -> {
                 int limit = plugin.getHomeManager().getHomeLimit(player);
                 return limit == HomeManager.UNLIMITED
-                        ? plugin.getMessages().raw("placeholders.unlimited") : String.valueOf(limit);
+                        ? plugin.getMessages().raw(player, "placeholders.unlimited", "") : String.valueOf(limit);
             }
             case "homes_remaining" -> {
                 int limit = plugin.getHomeManager().getHomeLimit(player);
                 if (limit == HomeManager.UNLIMITED) {
-                    return plugin.getMessages().raw("placeholders.unlimited");
+                    return plugin.getMessages().raw(player, "placeholders.unlimited", "");
                 }
                 int used = plugin.getHomeManager().getCachedHomes(player.getUniqueId()).size();
                 return String.valueOf(Math.max(0, limit - used));

@@ -275,4 +275,14 @@ public class TeleportsAPI implements GLTeleportsAPI {
     public boolean isServerLocked(String server) {
         return plugin.getLockManager().isServerLocked(server);
     }
+
+    @Override
+    public boolean isTpaEnabled(Player player) {
+        return !plugin.getTpaManager().isTpaBlocked(player.getUniqueId());
+    }
+
+    @Override
+    public void setTpaEnabled(Player player, boolean enabled) {
+        plugin.getTpaManager().setTpaBlocked(player, !enabled);
+    }
 }

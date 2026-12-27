@@ -3,7 +3,7 @@ package org.glstudio.teleports.modules.migration;
 /**
  * A migration that cannot go ahead at all, as opposed to a single bad entry.
  *
- * The message key points at language.yml so the administrator gets a translated explanation; the exception
+ * The message key points at the language files so the administrator gets a translated explanation; the exception
  * message is the English detail written to the console.
  */
 public class MigrationException extends Exception {

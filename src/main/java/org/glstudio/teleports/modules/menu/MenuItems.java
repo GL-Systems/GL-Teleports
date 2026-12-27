@@ -1,5 +1,6 @@
 package org.glstudio.teleports.modules.menu;
 
+import org.bukkit.command.CommandSender;
 import org.glstudio.nexus.modules.menu.placeholder.Placeholders;
 import org.glstudio.nexus.utils.CC;
 import org.glstudio.teleports.GTeleports;
@@ -16,15 +17,19 @@ public final class MenuItems {
     }
 
     /**
-     * Builds the text of a chat prompt.
+     * Builds the text of a chat prompt, with its MiniMessage tags kept as they are.
      *
      * @param plugin       the owning plugin
-     * @param languageKey  the key in {@code language.yml}
+     * @param viewer       who reads it, in their language
+     * @param languageKey  the key in the language files
      * @param placeholders token and value pairs
      * @return the text, empty when the key is missing
      */
-    public static String prompt(GTeleports plugin, String languageKey, Object... placeholders) {
-        return apply(plugin.getMessages().raw(languageKey), placeholders);
+    public static String prompt(GTeleports plugin, CommandSender viewer, String languageKey, Object... placeholders) {
+        String line = plugin.getMessages().raw(viewer, languageKey, null);
+        // The prompt is put into the MiniMessage line player-warp.input.prompt; turning its colours
+        // into section codes, as apply does, would break tags such as <#9ECBFF>.
+        return line == null ? "" : Placeholders.apply(line, placeholders);
     }
 
     /**

@@ -36,9 +36,9 @@ public class PlayerWarpMainMenu extends Menu {
      */
     public PlayerWarpMainMenu(GTeleports plugin, Player viewer) {
         super(plugin.getMenuManager(), viewer,
-                org.glstudio.nexus.utils.CC.t(new MenuConfig(plugin.getConfigManager().getPlayerWarpsMainMenu()).string("title", "&8Player Warps")),
-                new MenuConfig(plugin.getConfigManager().getPlayerWarpsMainMenu()).integer("size", 36));
-        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsMainMenu()).filler());
+                org.glstudio.nexus.utils.CC.t(new MenuConfig(plugin.getConfigManager().getPlayerWarpsMainMenu().of(viewer)).string("title", "&8Player Warps")),
+                new MenuConfig(plugin.getConfigManager().getPlayerWarpsMainMenu().of(viewer)).integer("size", 36));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsMainMenu().of(viewer)).filler());
         this.plugin = plugin;
         setAutoRefresh(true);
         load();
@@ -92,7 +92,7 @@ public class PlayerWarpMainMenu extends Menu {
     }
 
     private Map<Integer, Button> getButtons(Player p) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsMainMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsMainMenu().of(viewer));
         Map<Integer, Button> buttons = new HashMap<>();
 
         if (plugin.getPlayerWarpSponsorManager().isEnabled()) {
@@ -111,7 +111,7 @@ public class PlayerWarpMainMenu extends Menu {
         cfg.put(buttons, "items.search", () -> {
             p.closeInventory();
             plugin.getChatPrompts().request(p,
-                    MenuItems.prompt(plugin, "player-warp.prompts.search"),
+                    MenuItems.prompt(plugin, viewer, "player-warp.prompts.search"),
                     query -> new PlayerWarpListMenu(plugin, p, PlayerWarpListMenu.Mode.SEARCH, query).open(),
                     () -> new PlayerWarpMainMenu(plugin, p).open());
         });

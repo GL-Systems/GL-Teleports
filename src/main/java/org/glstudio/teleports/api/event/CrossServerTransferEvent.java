@@ -35,7 +35,7 @@ public class CrossServerTransferEvent extends TeleportEvent implements Cancellab
     /**
      * Shown to the player when a handler cancels; {@code null} says nothing.
      *
-     * <p>Literal text, not a language.yml key. MiniMessage markup works.
+     * <p>Literal text, not a language file key. MiniMessage markup works.
      */
     @Setter
     private String cancelMessage;

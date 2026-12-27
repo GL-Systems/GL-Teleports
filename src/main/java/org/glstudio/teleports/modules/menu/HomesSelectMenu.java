@@ -31,16 +31,16 @@ public class HomesSelectMenu extends Menu {
      */
     public HomesSelectMenu(GTeleports plugin, Player viewer) {
         super(plugin.getMenuManager(), viewer,
-                CC.t(config(plugin).string("title", "&8Homes")),
-                config(plugin).integer("size", 27));
-        setFiller(config(plugin).filler());
+                CC.t(config(plugin, viewer).string("title", "&8Homes")),
+                config(plugin, viewer).integer("size", 27));
+        setFiller(config(plugin, viewer).filler());
         this.plugin = plugin;
         setAutoRefresh(true);
         load();
     }
 
-    private static MenuConfig config(GTeleports plugin) {
-        return new MenuConfig(plugin.getConfigManager().getHomesSelectMenu());
+    private static MenuConfig config(GTeleports plugin, Player viewer) {
+        return new MenuConfig(plugin.getConfigManager().getHomesSelectMenu().of(viewer));
     }
 
     private void load() {
@@ -62,13 +62,13 @@ public class HomesSelectMenu extends Menu {
     @Override
     protected void render() {
         clear();
-        MenuConfig cfg = config(plugin);
+        MenuConfig cfg = config(plugin, viewer);
         Map<Integer, Button> buttons = new HashMap<>();
 
         int limit = plugin.getHomeManager().getHomeLimit(viewer);
         Object[] placeholders = {
                 "%used%", ownCount < 0 ? "..." : ownCount,
-                "%limit%", limit == HomeManager.UNLIMITED ? plugin.getMessages().raw("placeholders.unlimited") : limit,
+                "%limit%", limit == HomeManager.UNLIMITED ? plugin.getMessages().raw(viewer, "placeholders.unlimited", "") : limit,
                 "%count%", sharedCount < 0 ? "..." : sharedCount
         };
 

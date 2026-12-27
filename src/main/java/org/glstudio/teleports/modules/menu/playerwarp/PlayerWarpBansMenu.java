@@ -38,9 +38,9 @@ public class PlayerWarpBansMenu extends PaginatedMenu<Button> {
      */
     public PlayerWarpBansMenu(GTeleports plugin, Player viewer, PlayerWarp warp) {
         super(plugin.getMenuManager(), viewer,
-                CC.t(MenuItems.apply(new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu()).string("title", "&8Bans: %name%"), "%name%", warp.getName())),
-                new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu()).integer("size", 54));
-        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu()).filler());
+                CC.t(MenuItems.apply(new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu().of(viewer)).string("title", "&8Bans: %name%"), "%name%", warp.getName())),
+                new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu().of(viewer)).integer("size", 54));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu().of(viewer)).filler());
         this.plugin = plugin;
         this.warp = warp;
         setAutoRefresh(true);
@@ -62,7 +62,7 @@ public class PlayerWarpBansMenu extends PaginatedMenu<Button> {
 
     @Override
     protected List<Integer> getContentSlots() {
-        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu()).intList("content-slots");
+        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu().of(viewer)).intList("content-slots");
     }
 
     @Override
@@ -72,7 +72,7 @@ public class PlayerWarpBansMenu extends PaginatedMenu<Button> {
             return List.of();
         }
 
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu().of(viewer));
         List<Button> items = new ArrayList<>(current.size());
 
         for (PlayerWarpBan ban : current) {
@@ -110,17 +110,17 @@ public class PlayerWarpBansMenu extends PaginatedMenu<Button> {
         if (loading) {
             return ButtonPresets.loading("&eLoading...", "&7Please wait");
         }
-        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu()).builder("items.empty").build();
+        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu().of(viewer)).builder("items.empty").build();
     }
 
     @Override
     protected int getEmptySlot(Player viewer) {
-        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu()).slot("items.empty");
+        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu().of(viewer)).slot("items.empty");
     }
 
     @Override
     protected Map<Integer, Button> getStaticButtons(Player viewer, int currentPage, int maxPage) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsBansMenu().of(viewer));
         Map<Integer, Button> buttons = new HashMap<>();
 
         int infoSlot = cfg.slot("items.info");
@@ -150,14 +150,14 @@ public class PlayerWarpBansMenu extends PaginatedMenu<Button> {
     private void promptAdd(Player viewer) {
         viewer.closeInventory();
         plugin.getChatPrompts().request(viewer,
-                MenuItems.prompt(plugin, "player-warp.prompts.ban-add", "{name}", warp.getName()),
+                MenuItems.prompt(plugin, viewer, "player-warp.prompts.ban-add", "{name}", warp.getName()),
                 name -> promptReason(viewer, name),
                 () -> new PlayerWarpBansMenu(plugin, viewer, warp).open());
     }
 
     private void promptReason(Player viewer, String targetName) {
         plugin.getChatPrompts().request(viewer,
-                MenuItems.prompt(plugin, "player-warp.prompts.ban-reason", "{player}", targetName),
+                MenuItems.prompt(plugin, viewer, "player-warp.prompts.ban-reason", "{player}", targetName),
                 reason -> Futures.log(plugin.getPlayerWarpBanManager().add(viewer, warp, targetName, 0L,
                         reason.equalsIgnoreCase("skip") ? "" : reason).thenRun(() ->
                         Bukkit.getScheduler().runTask(plugin, () ->

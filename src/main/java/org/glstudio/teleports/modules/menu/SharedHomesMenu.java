@@ -40,16 +40,16 @@ public class SharedHomesMenu extends PaginatedMenu<Button> {
      */
     public SharedHomesMenu(GTeleports plugin, Player viewer) {
         super(plugin.getMenuManager(), viewer,
-                CC.t(config(plugin).string("title", "&8Shared Homes")),
-                config(plugin).integer("size", 54));
-        setFiller(config(plugin).filler());
+                CC.t(config(plugin, viewer).string("title", "&8Shared Homes")),
+                config(plugin, viewer).integer("size", 54));
+        setFiller(config(plugin, viewer).filler());
         this.plugin = plugin;
         setAutoRefresh(true);
         load();
     }
 
-    private static MenuConfig config(GTeleports plugin) {
-        return new MenuConfig(plugin.getConfigManager().getSharedHomesMenu());
+    private static MenuConfig config(GTeleports plugin, Player viewer) {
+        return new MenuConfig(plugin.getConfigManager().getSharedHomesMenu().of(viewer));
     }
 
     private void load() {
@@ -88,7 +88,7 @@ public class SharedHomesMenu extends PaginatedMenu<Button> {
 
     @Override
     protected List<Integer> getContentSlots() {
-        List<Integer> configured = config(plugin).intList("content-slots");
+        List<Integer> configured = config(plugin, viewer).intList("content-slots");
         return configured.isEmpty() ? super.getContentSlots() : configured;
     }
 
@@ -105,7 +105,7 @@ public class SharedHomesMenu extends PaginatedMenu<Button> {
             return List.of();
         }
 
-        MenuConfig cfg = config(plugin);
+        MenuConfig cfg = config(plugin, viewer);
         List<Button> items = new ArrayList<>(current.size());
         for (Entry entry : current) {
             items.add(entryButton(cfg, entry));
@@ -120,12 +120,12 @@ public class SharedHomesMenu extends PaginatedMenu<Button> {
 
     @Override
     protected Button getEmptyButton(Player viewer) {
-        return config(plugin).builder(entries == null ? "items.loading" : "items.empty").build();
+        return config(plugin, viewer).builder(entries == null ? "items.loading" : "items.empty").build();
     }
 
     @Override
     protected Map<Integer, Button> getStaticButtons(Player viewer, int currentPage, int maxPage) {
-        MenuConfig cfg = config(plugin);
+        MenuConfig cfg = config(plugin, viewer);
         Map<Integer, Button> buttons = new HashMap<>(cfg.pageControls(this, "items.previous-page", "items.next-page"));
 
         cfg.put(buttons, "items.back", () -> new HomesSelectMenu(plugin, viewer).openLater());
@@ -151,7 +151,7 @@ public class SharedHomesMenu extends PaginatedMenu<Button> {
         Object[] placeholders = {
                 "%name%", home.getName(),
                 "%owner%", owner,
-                "%expires%", plugin.getHomeShareManager().describeExpiry(entry.share()),
+                "%expires%", plugin.getHomeShareManager().describeExpiry(viewer, entry.share()),
                 "%world%", home.getWorld() == null ? "?" : home.getWorld(),
                 "%server%", home.getServer() == null ? "?" : home.getServer(),
                 "%x%", Math.round(home.getX()),

@@ -20,7 +20,7 @@ public final class PlayerWarpConfirmMenu {
      * Asks a player to confirm paying to enter a warp.
      */
     public static void open(GTeleports plugin, Player viewer, PlayerWarp warp, double cost, Runnable onConfirm) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsConfirmMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsConfirmMenu().of(viewer));
 
         PlayerWarpCategory category = plugin.getPlayerWarpCategoryRegistry().get(warp.getCategoryId());
         Object[] placeholders = {

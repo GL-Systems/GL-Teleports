@@ -60,7 +60,7 @@ public class HomeInvitesCommand extends Command {
                 plugin.getMessages().send(player, given ? "share.entry-given" : "share.entry-received",
                         "{player}", given ? name(share.inviteeName(), share) : name(share.ownerName(), share),
                         "{home}", share.home(),
-                        "{expires}", plugin.getHomeShareManager().describeExpiry(share));
+                        "{expires}", plugin.getHomeShareManager().describeExpiry(player, share));
             }
         }), "HomeInvitesCommand#list", player);
     }

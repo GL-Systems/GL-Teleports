@@ -1,0 +1,52 @@
+config-version: 2
+
+# Asked before teleporting to a player warp that will charge the player. Opens from every way of
+# reaching a warp (/pw <name>, the lists, sponsored slots, the info screen) once the warp's
+# ban/lock/whitelist/password checks have passed. Never shown when nothing would be charged: free
+# warp, economy disabled or golden.teleports.bypass.cost.
+#
+# Closing the menu without clicking counts as cancelling.
+#
+# Placeholders: %name%, %owner%, %world%, %category%, %cost%, %balance%
+#
+# Every item takes slot/material/amount/name/lore/glow/custom-model-data/item-flags, and an EXTRA
+# section of purely decorative extra items is supported the same way - see the top of
+# player-warps-list.yml for the full explanation and examples.
+# Any item, and the filler, can be turned off with "none" (for example: cancel: none).
+title: "&8¿Teletransportarse por %cost%?"
+size: 27
+
+# Drawn in every slot without a button or an entry. "filler: none" turns it off.
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+
+items:
+  # Material is taken from the warp's own icon when it has one.
+  display:
+    slot: 13
+    material: GRASS_BLOCK
+    name: "&a&l%name%"
+    lore:
+      - "&7Dueño: &f%owner%"
+      - "&7Mundo: &f%world%"
+      - "&7Coste: &f%cost%"
+      - "&7Tu saldo: &f%balance%"
+
+  confirm:
+    slot: 11
+    material: LIME_CONCRETE
+    name: "&a&lTELEPORT"
+    lore:
+      - "&7Se te cobrará &f%cost%&7."
+      - "&eClic para confirmar"
+
+  cancel:
+    slot: 15
+    material: RED_CONCRETE
+    name: "&c&lCANCEL"
+    lore:
+      - "&eClic para cancelar"
+
+# Decoration that never covers a button. Add as many as you like.
+extra: {}

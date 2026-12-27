@@ -34,9 +34,9 @@ public class PlayerWarpInfoMenu extends Menu {
      */
     public PlayerWarpInfoMenu(GTeleports plugin, Player viewer, PlayerWarp warp) {
         super(plugin.getMenuManager(), viewer,
-                CC.t(MenuItems.apply(new MenuConfig(plugin.getConfigManager().getPlayerWarpsInfoMenu()).string("title", "&8%name%"), "%name%", warp.getName())),
-                new MenuConfig(plugin.getConfigManager().getPlayerWarpsInfoMenu()).integer("size", 27));
-        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsInfoMenu()).filler());
+                CC.t(MenuItems.apply(new MenuConfig(plugin.getConfigManager().getPlayerWarpsInfoMenu().of(viewer)).string("title", "&8%name%"), "%name%", warp.getName())),
+                new MenuConfig(plugin.getConfigManager().getPlayerWarpsInfoMenu().of(viewer)).integer("size", 27));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsInfoMenu().of(viewer)).filler());
         this.plugin = plugin;
         this.warp = warp;
         setAutoRefresh(true);
@@ -70,7 +70,7 @@ public class PlayerWarpInfoMenu extends Menu {
     }
 
     private Map<Integer, Button> getButtons(Player viewer) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsInfoMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsInfoMenu().of(viewer));
         Map<Integer, Button> buttons = new HashMap<>();
 
         PlayerWarpCategory category = plugin.getPlayerWarpCategoryRegistry().get(warp.getCategoryId());
@@ -85,7 +85,7 @@ public class PlayerWarpInfoMenu extends Menu {
                 "%rating-count%", warp.getRatingCount(),
                 "%favourites%", warp.getFavouriteCount(),
                 "%description%", warp.getDescription() == null ? "-" : warp.getDescription(),
-                "%cost%", warp.isFree() ? plugin.getMessages().raw("placeholders.free")
+                "%cost%", warp.isFree() ? plugin.getMessages().raw(viewer, "placeholders.free", "")
                         : plugin.getEconomyManager().formatCost(warp.getCost()),
                 "%status%", status
         };

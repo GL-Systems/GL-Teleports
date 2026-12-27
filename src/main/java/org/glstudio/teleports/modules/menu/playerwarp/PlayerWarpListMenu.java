@@ -80,9 +80,9 @@ public class PlayerWarpListMenu extends PaginatedMenu<Button> {
      * Creates the menu.
      */
     public PlayerWarpListMenu(GTeleports plugin, Player viewer, Mode mode, String query, Integer sponsorSlot) {
-        super(plugin.getMenuManager(), viewer, title(plugin, mode, query),
-                new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu()).integer("size", 54));
-        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu()).filler());
+        super(plugin.getMenuManager(), viewer, title(plugin, viewer, mode, query),
+                new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu().of(viewer)).integer("size", 54));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu().of(viewer)).filler());
         this.plugin = plugin;
         this.mode = mode;
         this.query = query;
@@ -91,8 +91,8 @@ public class PlayerWarpListMenu extends PaginatedMenu<Button> {
         load();
     }
 
-    private static String title(GTeleports plugin, Mode mode, String query) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu());
+    private static String title(GTeleports plugin, Player viewer, Mode mode, String query) {
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu().of(viewer));
         String raw = cfg.file().getString("title." + mode.name().toLowerCase(Locale.ROOT), "&8Player Warps");
 
         if (mode == Mode.CATEGORY) {
@@ -155,7 +155,7 @@ public class PlayerWarpListMenu extends PaginatedMenu<Button> {
 
     @Override
     protected List<Integer> getContentSlots() {
-        List<Integer> configured = new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu()).intList("content-slots");
+        List<Integer> configured = new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu().of(viewer)).intList("content-slots");
         return configured.isEmpty() ? List.of() : configured;
     }
 
@@ -183,17 +183,17 @@ public class PlayerWarpListMenu extends PaginatedMenu<Button> {
         if (loading) {
             return ButtonPresets.loading("&eLoading...", "&7Please wait");
         }
-        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu()).builder("items.empty").build();
+        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu().of(viewer)).builder("items.empty").build();
     }
 
     @Override
     protected int getEmptySlot(Player viewer) {
-        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu()).slot("items.empty");
+        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu().of(viewer)).slot("items.empty");
     }
 
     @Override
     protected Map<Integer, Button> getStaticButtons(Player viewer, int currentPage, int maxPage) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu().of(viewer));
         Map<Integer, Button> buttons = new HashMap<>();
 
         int infoSlot = cfg.slot("items.info");
@@ -221,7 +221,7 @@ public class PlayerWarpListMenu extends PaginatedMenu<Button> {
     }
 
     private Button buildButton(PlayerWarp warp) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu().of(viewer));
         String path = "items.warp";
 
         PlayerWarpCategory category = plugin.getPlayerWarpCategoryRegistry().get(warp.getCategoryId());
@@ -246,7 +246,7 @@ public class PlayerWarpListMenu extends PaginatedMenu<Button> {
                 "%category%", category == null ? "-" : category.displayName(),
                 "%rating%", String.format(Locale.ROOT, "%.1f", warp.getRatingAverage()),
                 "%rating-count%", warp.getRatingCount(),
-                "%cost%", warp.isFree() ? plugin.getMessages().raw("placeholders.free")
+                "%cost%", warp.isFree() ? plugin.getMessages().raw(viewer, "placeholders.free", "")
                         : plugin.getEconomyManager().formatCost(warp.getCost()),
                 "%status%", CC.t(status)
         };
@@ -292,7 +292,7 @@ public class PlayerWarpListMenu extends PaginatedMenu<Button> {
     }
 
     private void confirmSponsor(PlayerWarp warp) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsListMenu().of(viewer));
         int slotIndex = sponsorSlot;
 
         Object[] placeholders = {

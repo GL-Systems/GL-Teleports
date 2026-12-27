@@ -169,6 +169,7 @@ public class GLTeleportsCommand extends Command {
 
         String reason = args.length > 3
                 ? String.join(" ", java.util.Arrays.copyOfRange(args, 3, args.length))
+                // The reason is saved and shown to everybody: the default language.
                 : plugin.getMessages().raw("lock.default-reason");
 
         plugin.getLockManager().lock(sender, type, args[2], reason, DestinationLock.INDEFINITE);

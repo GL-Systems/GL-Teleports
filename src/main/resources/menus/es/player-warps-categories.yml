@@ -1,0 +1,53 @@
+config-version: 2
+
+# Category grid. Used both to browse warps by category and, when opened from a warp's manage
+# screen, to assign a category to that warp - the click action changes, the layout does not.
+#
+# Every item takes slot/material/amount/name/lore/glow/custom-model-data/item-flags, and an EXTRA
+# section of purely decorative extra items is supported the same way - see the top of
+# player-warps-list.yml for the full explanation and examples.
+# Any item, and the filler, can be turned off with "none" (for example: close: none).
+title:
+  browse: "&8Ver categorías"
+  assign: "&8Elige una categoría"
+
+size: 27
+content-slots: [0,1,2,3,4,5,6,7,8, 9,10,11,12,13,14,15,16,17]
+
+# Drawn in every slot without a button or an entry. "filler: none" turns it off.
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+
+items:
+  # One per category of player-warps.yml, in content-slots. The name takes %name% (the category's display-name),
+  # %plain_name% (without its colours) and %upper_name% (without colours, in capitals); the lore %description%.
+  category:
+    name: "%name%"
+    lore:
+      - "&7%description%"
+      - ""
+      - "&eClic para elegir"
+
+  none:
+    material: BARRIER
+    name: "&7Sin categoría"
+    lore:
+      - "&7Quita la categoría de este warp."
+      - ""
+      - "&eClic para elegir"
+
+  back:
+    slot: 22
+    material: SPECTRAL_ARROW
+    name: "&7« Volver"
+    lore: []
+
+  close:
+    slot: 26
+    material: BARRIER
+    name: "&c&lCerrar"
+    lore: []
+
+# Decoration that never covers a button. Add as many as you like.
+extra: {}

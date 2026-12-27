@@ -29,9 +29,9 @@ public class PlayerWarpTransferMenu extends PaginatedMenu<Button> {
      */
     public PlayerWarpTransferMenu(GTeleports plugin, Player viewer, PlayerWarp warp) {
         super(plugin.getMenuManager(), viewer,
-                CC.t(MenuItems.apply(new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu()).string("title", "&8Transfer: %name%"), "%name%", warp.getName())),
-                new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu()).integer("size", 54));
-        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu()).filler());
+                CC.t(MenuItems.apply(new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu().of(viewer)).string("title", "&8Transfer: %name%"), "%name%", warp.getName())),
+                new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu().of(viewer)).integer("size", 54));
+        setFiller(new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu().of(viewer)).filler());
         this.plugin = plugin;
         this.warp = warp;
         setAutoRefresh(true);
@@ -39,12 +39,12 @@ public class PlayerWarpTransferMenu extends PaginatedMenu<Button> {
 
     @Override
     protected List<Integer> getContentSlots() {
-        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu()).intList("content-slots");
+        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu().of(viewer)).intList("content-slots");
     }
 
     @Override
     protected List<Button> getItems(Player viewer) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu().of(viewer));
         List<Button> items = new ArrayList<>();
 
         for (Player online : Bukkit.getOnlinePlayers()) {
@@ -72,17 +72,17 @@ public class PlayerWarpTransferMenu extends PaginatedMenu<Button> {
 
     @Override
     protected Button getEmptyButton(Player viewer) {
-        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu()).builder("items.empty").build();
+        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu().of(viewer)).builder("items.empty").build();
     }
 
     @Override
     protected int getEmptySlot(Player viewer) {
-        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu()).slot("items.empty");
+        return new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu().of(viewer)).slot("items.empty");
     }
 
     @Override
     protected Map<Integer, Button> getStaticButtons(Player viewer, int currentPage, int maxPage) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu().of(viewer));
         Map<Integer, Button> buttons = new HashMap<>();
 
         if (currentPage > 0) {
@@ -101,7 +101,7 @@ public class PlayerWarpTransferMenu extends PaginatedMenu<Button> {
     }
 
     private void confirm(Player viewer, String targetName) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getPlayerWarpsTransferMenu().of(viewer));
         Object[] placeholders = {"%name%", warp.getName(), "%player%", targetName};
 
         Confirms.open(plugin, viewer, cfg, "confirm", null, placeholders,

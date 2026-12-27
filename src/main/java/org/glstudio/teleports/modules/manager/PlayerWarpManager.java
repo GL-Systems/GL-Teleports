@@ -733,7 +733,7 @@ public class PlayerWarpManager {
                 ? "player-warp.password.wrong" : "player-warp.password.required", "{name}", warp.getName());
 
         plugin.getChatPrompts().request(player,
-                plugin.getMessages().raw("player-warp.password.prompt"),
+                plugin.getMessages().raw(player, "player-warp.password.prompt", ""),
                 attempt -> attemptTeleport(player, warp.getName(), attempt));
     }
 

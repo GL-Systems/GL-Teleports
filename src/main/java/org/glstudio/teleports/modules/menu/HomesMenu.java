@@ -40,11 +40,11 @@ public class HomesMenu extends PaginatedMenu<Button> {
      */
     public HomesMenu(GTeleports plugin, Player viewer) {
         super(plugin.getMenuManager(), viewer,
-                CC.t(new MenuConfig(plugin.getConfigManager().getHomesMenu()).string("title", "&8Your Homes")),
-                new MenuConfig(plugin.getConfigManager().getHomesMenu()).integer("size", 54));
-        setFiller(new MenuConfig(plugin.getConfigManager().getHomesMenu()).filler());
+                CC.t(new MenuConfig(plugin.getConfigManager().getHomesMenu().of(viewer)).string("title", "&8Your Homes")),
+                new MenuConfig(plugin.getConfigManager().getHomesMenu().of(viewer)).integer("size", 54));
+        setFiller(new MenuConfig(plugin.getConfigManager().getHomesMenu().of(viewer)).filler());
         this.plugin = plugin;
-        this.dateFormat = DateFormats.of(new MenuConfig(plugin.getConfigManager().getHomesMenu()).string("date-format", "dd/MM/yyyy"),
+        this.dateFormat = DateFormats.of(new MenuConfig(plugin.getConfigManager().getHomesMenu().of(viewer)).string("date-format", "dd/MM/yyyy"),
                 "dd/MM/yyyy", ZoneId.systemDefault(), LoggerUtils::logWarn);
         setAutoRefresh(true);
         load();
@@ -66,7 +66,7 @@ public class HomesMenu extends PaginatedMenu<Button> {
 
     @Override
     protected List<Integer> getContentSlots() {
-        List<Integer> configured = new MenuConfig(plugin.getConfigManager().getHomesMenu()).intList("content-slots");
+        List<Integer> configured = new MenuConfig(plugin.getConfigManager().getHomesMenu().of(viewer)).intList("content-slots");
         if (!configured.isEmpty()) {
             return configured;
         }
@@ -91,7 +91,7 @@ public class HomesMenu extends PaginatedMenu<Button> {
             return List.of();
         }
 
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getHomesMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getHomesMenu().of(viewer));
         List<Button> items = new ArrayList<>(current.size());
 
         for (Home home : current) {
@@ -108,12 +108,12 @@ public class HomesMenu extends PaginatedMenu<Button> {
 
     @Override
     protected Button getEmptyButton(Player viewer) {
-        return new MenuConfig(plugin.getConfigManager().getHomesMenu()).builder(loading ? "items.loading" : "items.empty").build();
+        return new MenuConfig(plugin.getConfigManager().getHomesMenu().of(viewer)).builder(loading ? "items.loading" : "items.empty").build();
     }
 
     @Override
     protected Map<Integer, Button> getStaticButtons(Player viewer, int currentPage, int maxPage) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getHomesMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getHomesMenu().of(viewer));
         Map<Integer, Button> buttons = new HashMap<>();
 
         cfg.put(buttons, "items.close", viewer::closeInventory);
@@ -123,7 +123,7 @@ public class HomesMenu extends PaginatedMenu<Button> {
             int used = homes == null ? 0 : homes.size();
             int limit = plugin.getHomeManager().getHomeLimit(viewer);
             String limitText = limit == HomeManager.UNLIMITED
-                    ? plugin.getMessages().raw("placeholders.unlimited") : String.valueOf(limit);
+                    ? plugin.getMessages().raw(viewer, "placeholders.unlimited", "") : String.valueOf(limit);
 
             ButtonBuilder info = cfg.builder("items.info");
             info.name(MenuItems.apply(cfg.name("items.info", "&eHomes"),
@@ -209,7 +209,7 @@ public class HomesMenu extends PaginatedMenu<Button> {
     }
 
     private void confirmDelete(Home home) {
-        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getHomesMenu());
+        MenuConfig cfg = new MenuConfig(plugin.getConfigManager().getHomesMenu().of(viewer));
 
         Confirms.open(plugin, viewer, cfg, "confirm", iconFor(cfg, home), new Object[]{"%name%", home.getName()},
                 () -> {

@@ -1,0 +1,134 @@
+config-version: 2
+
+# The player's own homes, opened from the /homes menu (menus/teleports-homes-select.yml), or
+# straight from /homes when home-shares.enabled is off in config.yml.
+#
+# Left click an entry to travel, right click to delete it behind a confirmation.
+#
+# Slots are counted from 0, left to right and top to bottom. size must be a
+# multiple of 9 and at most 54; anything else is rounded up and logged.
+#
+# Turn the whole thing off with menus.enabled in config.yml — /homes then falls
+# back to the chat listing, which is also always available as /listhomes.
+
+# Any item, and the filler, can be turned off with "none" (for example: close: none).
+title: "&8Tus homes"
+size: 54
+
+date-format: "dd/MM/yyyy"
+
+# The top five rows hold homes; the bottom row is the controls below. Slots of this list
+# without a home get the filler too.
+content-slots: [0,1,2,3,4,5,6,7,8, 9,10,11,12,13,14,15,16,17, 18,19,20,21,22,23,24,25,26, 27,28,29,30,31,32,33,34,35, 36,37,38,39,40,41,42,43,44]
+
+# Icon per destination world, so a page of homes is scannable at a glance.
+# Keys are world names in lower case. A world not listed uses items.home.material.
+world-icons:
+  world: GRASS_BLOCK
+  world_nether: NETHERRACK
+  world_the_end: END_STONE
+
+# Drawn in every slot without a button or an entry. "filler: none" turns it off.
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+
+items:
+  home:
+    material: GRASS_BLOCK
+    amount: 1
+    name: "&a&l%name%"
+    lore:
+      - "&7Mundo: &f%world%"
+      - "&7Servidor: &f%server%"
+      - "&7Posición: &f%x%, %y%, %z%"
+      - ""
+      - "&8Creada el %date%"
+      - ""
+      - "&eClic izquierdo &7para ir"
+      - "&cClic derecho &7para borrar"
+
+  info:
+    slot: 45
+    material: BOOK
+    amount: 1
+    name: "&e&lTus homes"
+    lore:
+      - "&7Usadas: &f%used%&7/&f%limit%"
+      - ""
+      - "&7Pon una nueva con &f/sethome <nombre>"
+
+  close:
+    slot: 53
+    material: BARRIER
+    amount: 1
+    name: "&c&lCerrar"
+    lore: []
+
+  previous-page:
+    slot: 48
+    material: ARROW
+    amount: 1
+    name: "&e« Página anterior"
+    lore: []
+
+  next-page:
+    slot: 50
+    material: ARROW
+    amount: 1
+    name: "&ePágina siguiente »"
+    lore: []
+
+  # Back to the /homes menu. Only shown while home-shares.enabled is on.
+  back:
+    slot: 49
+    material: ARROW
+    amount: 1
+    name: "&cVolver"
+    lore: []
+
+  # Shown in the first slot of the list while the homes load.
+  loading:
+    material: CLOCK
+    amount: 1
+    name: "&eCargando..."
+    lore:
+      - "&7Espera un momento"
+
+  empty:
+    material: BARRIER
+    amount: 1
+    name: "&cAún no tienes homes"
+    lore:
+      - "&7Ponte donde quieras una"
+      - "&7y usa &f/sethome <nombre>&7."
+
+# Shown when deleting a home. Coordinates cannot be recovered afterwards, which
+# is why this is a second screen rather than a one-click action. Closing it keeps the home.
+confirm:
+  title: "&8¿Borrar '%name%'?"
+  size: 27
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  items:
+    display:
+      slot: 13
+      # The home's own icon is used instead.
+      material: GRASS_BLOCK
+      name: "&a%name%"
+    confirm:
+      slot: 11
+      material: LIME_CONCRETE
+      name: "&c&lDELETE"
+      lore:
+        - "&7No se puede deshacer."
+        - "&7Se perderán las coordenadas."
+    cancel:
+      slot: 15
+      material: RED_CONCRETE
+      name: "&a&lCONSERVARLO"
+  extra: {}
+
+# Decoration that never covers a button. Add as many as you like.
+extra: {}

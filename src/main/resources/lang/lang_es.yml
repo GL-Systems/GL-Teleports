@@ -1,0 +1,458 @@
+# GoldenTeleports Language Configuration
+# All messages and text strings
+
+# Bumped whenever a release changes the shape of this file. The plugin compares it against the
+# version it expects and says so on startup when they differ, so a stale file is noticed then
+# rather than through whichever setting quietly stopped applying.
+config-version: 1
+
+# Prepended to every message below, so the plugin identifies itself without each line repeating
+# it. Leave empty for no prefix.
+prefix: ""
+
+# Error messages
+errors:
+  player-only: "<red>¡Solo los jugadores pueden usar este comando!</red>"
+  no-permission: "<red>¡No tienes permiso para hacer eso!</red>"
+  player-offline: "<red>¡Ese jugador no está conectado!</red>"
+  player-not-found: "<red>No se ha encontrado a <yellow>{player}</yellow>.</red>"
+  specify-player: "<red>¡Indica un jugador!</red>"
+  specify-warp: "<red>¡Indica el nombre de un warp!</red>"
+  specify-lock-target: "<red>Indica qué cerrar: <yellow>warp</yellow> o <yellow>server</yellow>.</red>"
+  invalid-duration: "<red><yellow>{value}</yellow> no es una duración. Prueba con 30m, 2h o 7d.</red>"
+  unknown-warp-field: "<red><yellow>{field}</yellow> no es un ajuste de warp. Usa cost, cooldown o delay.</red>"
+
+  # Scoped home limits, on top of the total. See home-limits.per-world / per-server in config.yml.
+  home-limit-world: "<red>Solo puedes tener <yellow>{limit}</yellow> home(s) en <yellow>{world}</yellow>.</red>"
+  home-limit-server: "<red>Solo puedes tener <yellow>{limit}</yellow> home(s) en <yellow>{server}</yellow>.</red>"
+
+  # Shared homes
+  shares-disabled: "<red>Compartir homes está desactivado en este servidor.</red>"
+  share-self: "<red>Ya tienes acceso a tus propias homes.</red>"
+  share-limit-reached: "<red>Esa home ya está compartida con <yellow>{limit}</yellow> personas.</red>"
+  share-not-found: "<red><yellow>{player}</yellow> no tiene acceso a <yellow>{home}</yellow>.</red>"
+  home-not-shared: "<red><yellow>{player}</yellow> no ha compartido <yellow>{name}</yellow> contigo.</red>"
+
+  # Per-player TPA blocks
+  tpa-blocks-disabled: "<red>Bloquear a jugadores concretos está desactivado en este servidor.</red>"
+  block-self: "<red>No puedes bloquearte a ti mismo.</red>"
+  already-blocked: "<red><yellow>{player}</yellow> ya está bloqueado.</red>"
+  not-blocked: "<red><yellow>{player}</yellow> no está bloqueado.</red>"
+  block-limit-reached: "<red>No puedes bloquear a más de <yellow>{limit}</yellow> jugadores.</red>"
+
+  # Maintenance locks
+  warp-locked: "<red><yellow>{name}</yellow> está cerrado: <gray>{reason}</gray></red>"
+  server-locked: "<red><yellow>{server}</yellow> está cerrado: <gray>{reason}</gray></red>"
+
+  history-disabled: "<red>El historial de teletransportes está desactivado en config.yml.</red>"
+  specify-home: "<red>¡Indica el nombre de una home!</red>"
+  # Shown by /home with no argument when there is more than one to choose from.
+  multiple-homes: "<red>Elige una home: <yellow>{homes}</yellow></red>"
+  specify-warp-name: "<red>¡Indica el nombre de un warp!</red>"
+  home-not-found: "<red>¡No se ha encontrado la home '<yellow>{name}</yellow>'!</red>"
+  warp-not-found: "<red>¡No se ha encontrado el warp '<yellow>{name}</yellow>'!</red>"
+  spawn-not-set: "<red>¡Aún no se ha puesto el spawn!</red>"
+  world-not-found: "<red>¡No se ha encontrado el mundo!</red>"
+  no-homes: "<red>¡No tienes ninguna home!</red>"
+  no-warps: "<red>No hay warps que puedas usar.</red>"
+  home-already-exists: "<red>¡Ya tienes una home llamada '<yellow>{name}</yellow>'!</red>"
+  home-limit-reached: "<red>¡Has llegado a tu límite de homes! (<yellow>{limit}</yellow>)</red>"
+  # Staff-facing variants, for the /listhomes and <player>:<home> commands
+  no-homes-other: "<red>¡<yellow>{player}</yellow> no tiene ninguna home!</red>"
+  home-not-found-other: "<red>¡<yellow>{player}</yellow> no tiene ninguna home llamada '<yellow>{name}</yellow>'!</red>"
+  player-never-played: "<red>¡Este servidor nunca ha visto a un jugador llamado '<yellow>{player}</yellow>'!</red>"
+  cannot-teleport-self: "<red>¡No puedes teletransportarte a ti mismo!</red>"
+  world-blacklisted: "<red>¡No puedes teletransportarte a ese mundo!</red>"
+  insufficient-funds: "<red>¡No tienes suficiente dinero! Coste: <yellow>{cost}</yellow></red>"
+  cooldown: "<red>¡Tienes que esperar <yellow>{time}</yellow> segundos para volver a teletransportarte!</red>"
+  tpa-disabled: "<red>¡<yellow>{player}</yellow> tiene las solicitudes de teletransporte desactivadas!</red>"
+  no-pending-requests: "<red>¡No tienes solicitudes de teletransporte pendientes!</red>"
+  no-outgoing-requests: "<red>¡No has enviado ninguna solicitud de teletransporte!</red>"
+  transfer-failed: "<red>No se te ha podido enviar a ese servidor. Inténtalo de nuevo.</red>"
+  server-unavailable: "<red>Ese destino está en <yellow>{server}</yellow>, que ahora mismo no está disponible.</red>"
+  teleport-expired: "<red>Tu teletransporte ha tardado demasiado y se ha cancelado.</red>"
+  network-error: "<red>La red de teletransportes no ha respondido. Inténtalo de nuevo.</red>"
+  database-error: "<red>No se ha podido guardar. Avisa a un administrador.</red>"
+  invalid-permission: "<red>'<yellow>{permission}</yellow>' no es un permiso válido. Usa palabras separadas por puntos, como <white>server.warp.vip</white>.</red>"
+  invalid-name: "<red>Usa solo letras, números, - y _, hasta <yellow>{max}</yellow> caracteres.</red>"
+  warp-on-other-server: "<red>El warp '<yellow>{name}</yellow>' ya existe en <yellow>{server}</yellow>. Bórralo allí primero.</red>"
+  request-already-sent: "<red>¡Ya tienes una solicitud esperando a <yellow>{player}</yellow>!</red>"
+  too-many-requests: "<red>Ya tienes <yellow>{limit}</yellow> solicitudes esperando.</red>"
+
+  invalid-material: "<red>'<yellow>{material}</yellow>' no es un ítem válido.</red>"
+  invalid-amount: "<red>'<yellow>{value}</yellow>' no es una cantidad válida.</red>"
+
+  # Player warps (/pw)
+  player-warp-not-found: "<red>¡No se ha encontrado el warp de jugador '<yellow>{name}</yellow>'!</red>"
+  player-warp-name-taken: "<red>El nombre '<yellow>{name}</yellow>' ya lo usa otro warp de jugador.</red>"
+  player-warp-limit-reached: "<red>¡Has llegado a tu límite de warps de jugador! (<yellow>{limit}</yellow>)</red>"
+  player-warp-locked: "<red>Su dueño ha cerrado '<yellow>{name}</yellow>'.</red>"
+  player-warp-banned: "<red>Estás baneado de '<yellow>{name}</yellow>'.</red>"
+  player-warp-not-whitelisted: "<red>'<yellow>{name}</yellow>' tiene lista blanca y no estás en ella.</red>"
+  player-warp-category-not-found: "<red>La categoría '<yellow>{category}</yellow>' no existe.</red>"
+  player-warp-password-length: "<red>La contraseña debe tener entre <yellow>{min}</yellow> y <yellow>{max}</yellow> caracteres.</red>"
+  player-warp-icon-empty-hand: "<red>Sostén un ítem para usarlo como icono, o escribe el nombre de un material después del warp.</red>"
+  player-warp-world-blacklisted: "<red>No se pueden crear ni mover warps de jugador a este mundo.</red>"
+
+  back-not-set: "<red>No tienes ningún sitio al que volver.</red>"
+  back-disabled: "<red>/back está desactivado en este servidor.</red>"
+  back-destination-blacklisted: "<red>No puedes volver ahí.</red>"
+
+  no-last-location: "<red>No hay ninguna posición de desconexión guardada de <yellow>{player}</yellow> en este servidor.</red>"
+  last-location-disabled: "<red>No se están guardando las posiciones de desconexión (last-location.enabled está desactivado en config.yml).</red>"
+
+  # Safety errors
+  unsafe-location:
+    void: "<red>¡Esa posición está en el vacío!</red>"
+    lava: "<red>¡Esa posición es peligrosa: hay lava!</red>"
+    suffocation: "<red>¡En esa posición te asfixiarías!</red>"
+    water-trap: "<red>¡Esa posición es una trampa de agua!</red>"
+    too-high: "<red>¡Esa posición está demasiado alta!</red>"
+    no-floor: "<red>¡Esa posición no tiene suelo!</red>"
+
+# Home messages
+home:
+  created: "<green>¡Home '<yellow>{name}</yellow>' creada!</green>"
+  updated: "<green>¡Home '<yellow>{name}</yellow>' actualizada!</green>"
+  deleted: "<green>¡Home '<yellow>{name}</yellow>' borrada!</green>"
+  confirm-overwrite: "<yellow>'<gold>{name}</gold>' ya existe. Vuelve a usar el comando antes de 15 s para moverla.</yellow>"
+  renamed: "<green>La home '<yellow>{old}</yellow>' ahora se llama '<yellow>{new}</yellow>'.</green>"
+  moved: "<green>Home '<yellow>{name}</yellow>' movida aquí.</green>"
+
+  # Staff commands. {player} is the owner acted on, not the sender.
+  admin-created: "<green>¡Home '<yellow>{name}</yellow>' creada para <yellow>{player}</yellow>!</green>"
+  admin-updated: "<green>¡Home '<yellow>{name}</yellow>' de <yellow>{player}</yellow> actualizada!</green>"
+  admin-deleted: "<green>¡Home '<yellow>{name}</yellow>' de <yellow>{player}</yellow> borrada!</green>"
+
+  # /listhomes. {count} is the number of entries that follow.
+  list-header: "<gold>Homes de <yellow>{player}</yellow> (<yellow>{count}</yellow>):</gold>"
+  list-entry: "<gray>- <yellow>{name}</yellow> en <white>{world}</white>, en <white>{x} {y} {z}</white> (<white>{server}</white>)</gray>"
+
+# Warp messages
+warp:
+  created: "<green>¡Warp '<yellow>{name}</yellow>' creado!</green>"
+  updated: "<green>¡Warp '<yellow>{name}</yellow>' actualizado!</green>"
+  deleted: "<green>¡Warp '<yellow>{name}</yellow>' borrado!</green>"
+  sent-other: "<green><yellow>{player}</yellow> enviado al warp '<yellow>{name}</yellow>'.</green>"
+
+  permission-set: "<green>El warp '<yellow>{name}</yellow>' ahora necesita <yellow>{permission}</yellow>.</green>"
+
+  # Per-warp cost, cooldown and delay. Clearing one puts the warp back on the global setting,
+  # which is not the same as setting it to zero.
+  override-set: "<green>El warp '<yellow>{name}</yellow>' ahora usa <yellow>{field} {value}</yellow>.</green>"
+  override-cleared: "<green>El warp '<yellow>{name}</yellow>' ahora usa el <yellow>{field}</yellow> por defecto.</green>"
+
+  # /warps. {count} is the total the sender may use, across all pages.
+  list-header: "<gold>Warps (<yellow>{count}</yellow>) — página <yellow>{page}</yellow>/<yellow>{pages}</yellow>:</gold>"
+  list-entry: "<gray>- <yellow>{name}</yellow> en <white>{world}</white>, en <white>{x} {y} {z}</white> (<white>{server}</white>)</gray>"
+
+# Spawn messages
+spawn:
+  set: "<green>¡Spawn puesto!</green>"
+  sent-other: "<green><yellow>{player}</yellow> enviado al spawn.</green>"
+
+# TPA messages
+tpa:
+  # The clickable buttons shown under an incoming request.
+  button-accept: "<green>[ACEPTAR]</green>"
+  button-deny: "<red>[RECHAZAR]</red>"
+
+  request-sent: "<green>¡Solicitud de teletransporte enviada a <yellow>{player}</yellow>!</green>"
+  # {direction} is filled from direction-to-you / direction-to-them below.
+  request-received: "<yellow>{player}</yellow> quiere {direction}. Caduca en <yellow>{time}</yellow> s."
+  request-received-remote: "<yellow>{player}</yellow> quiere {direction}, desde <gold>{server}</gold>. Caduca en <yellow>{time}</yellow> s."
+  direction-to-you: "ir a tu posición"
+  direction-to-them: "que vayas a su posición"
+  request-accepted: "<green>¡Solicitud de teletransporte aceptada!</green>"
+  request-denied: "<red>¡Solicitud de teletransporte rechazada!</red>"
+  request-cancelled: "<yellow>¡Solicitud de teletransporte cancelada!</yellow>"
+  request-expired: "<red>¡La solicitud de teletransporte ha caducado!</red>"
+  enabled: "<green>¡Solicitudes de teletransporte activadas!</green>"
+  disabled: "<red>¡Solicitudes de teletransporte desactivadas!</red>"
+
+  # /tpablock. A blocked player is never told they were blocked — they see the same refusal as
+  # somebody who turned requests off entirely, which is the point of a quiet block.
+  blocked: "<green>Has bloqueado las solicitudes de teletransporte de <yellow>{player}</yellow>.</green>"
+  unblocked: "<green>Has desbloqueado a <yellow>{player}</yellow>.</green>"
+  block-list-header: "<gold>Jugadores bloqueados (<yellow>{count}</yellow>):</gold>"
+  block-list-entry: "<gray>- <yellow>{player}</yellow></gray>"
+  block-list-empty: "<gray>No has bloqueado a nadie.</gray>"
+
+# Player warps (/pw)
+player-warp:
+  created: "<green>¡Warp de jugador '<yellow>{name}</yellow>' creado!</green>"
+  deleted: "<green>¡Warp de jugador '<yellow>{name}</yellow>' borrado!</green>"
+  renamed: "<green>El warp de jugador '<yellow>{old}</yellow>' ahora se llama '<yellow>{new}</yellow>'.</green>"
+  reset: "<green>'<yellow>{name}</yellow>' ahora lleva aquí.</green>"
+  transferred: "<green>'<yellow>{name}</yellow>' ahora es de <yellow>{player}</yellow>.</green>"
+
+  removeall:
+    none: "<yellow><yellow>{player}</yellow> no tiene ningún warp de jugador.</yellow>"
+    success: "<green>Borrados <yellow>{count}</yellow> warp(s) de jugador de <yellow>{player}</yellow>.</green>"
+
+  desc:
+    set: "<green>Descripción de '<yellow>{name}</yellow>' actualizada.</green>"
+    removed: "<green>Descripción de '<yellow>{name}</yellow>' borrada.</green>"
+
+  icon:
+    set: "<green>Icono de '<yellow>{name}</yellow>' actualizado.</green>"
+    removed: "<green>Icono de '<yellow>{name}</yellow>' devuelto al de por defecto.</green>"
+
+  category:
+    set: "<green>'<yellow>{name}</yellow>' está ahora en <yellow>{category}</yellow>.</green>"
+    removed: "<green>'<yellow>{name}</yellow>' ya no tiene categoría.</green>"
+    list-header: "<gold>Categorías (<yellow>{count}</yellow>):</gold>"
+    list-entry: "<gray>- <yellow>{id}</yellow> <dark_gray>{name}</dark_gray></gray>"
+
+  cost:
+    set: "<green>Usar '<yellow>{name}</yellow>' ahora cuesta <yellow>{cost}</yellow>.</green>"
+    removed: "<green>'<yellow>{name}</yellow>' vuelve a ser gratis.</green>"
+
+  lock:
+    locked: "<green>'<yellow>{name}</yellow>' está ahora cerrado.</green>"
+    unlocked: "<green>'<yellow>{name}</yellow>' está ahora abierto.</green>"
+
+  password:
+    set: "<green>Se ha puesto una contraseña a '<yellow>{name}</yellow>'.</green>"
+    removed: "<green>Se ha quitado la contraseña de '<yellow>{name}</yellow>'.</green>"
+    required: "<yellow>'<yellow>{name}</yellow>' está protegido con contraseña.</yellow>"
+    wrong: "<red>Contraseña incorrecta para '<yellow>{name}</yellow>'. Inténtalo de nuevo.</red>"
+    prompt: "<yellow>Escribe la contraseña en el chat, o escribe <white>cancelar</white>.</yellow>"
+
+  whitelist:
+    added: "<green><yellow>{player}</yellow> añadido a la lista blanca de '<yellow>{warp}</yellow>'.</green>"
+    removed: "<green><yellow>{player}</yellow> quitado de la lista blanca de '<yellow>{warp}</yellow>'.</green>"
+    not-found: "<red><yellow>{player}</yellow> no está en la lista blanca de '<yellow>{warp}</yellow>'.</red>"
+    already-added: "<red><yellow>{player}</yellow> ya está en la lista blanca de '<yellow>{warp}</yellow>'.</red>"
+    limit-reached: "<red>La lista blanca está llena (<yellow>{limit}</yellow>).</red>"
+    enabled: "<green>Lista blanca activada en '<yellow>{name}</yellow>'.</green>"
+    disabled: "<green>Lista blanca desactivada en '<yellow>{name}</yellow>'.</green>"
+    header: "<gold>Lista blanca de <yellow>{warp}</yellow> (<yellow>{count}</yellow>):</gold>"
+    entry: "<gray>- <yellow>{player}</yellow></gray>"
+    empty: "<gray>No hay nadie en la lista blanca.</gray>"
+
+  ban:
+    added: "<green><yellow>{player}</yellow> baneado de '<yellow>{warp}</yellow>': <gray>{reason}</gray></green>"
+    added-temporary: "<green><yellow>{player}</yellow> baneado de '<yellow>{warp}</yellow>' temporalmente: <gray>{reason}</gray></green>"
+    removed: "<green><yellow>{player}</yellow> desbaneado de '<yellow>{warp}</yellow>'.</green>"
+    not-found: "<red><yellow>{player}</yellow> no está baneado de '<yellow>{warp}</yellow>'.</red>"
+    is-owner: "<red>No puedes banear a <yellow>{player}</yellow>: es el dueño de este warp.</red>"
+    limit-reached: "<red>La lista de baneos está llena (<yellow>{limit}</yellow>).</red>"
+    notify: "<red>Te han baneado de '<yellow>{warp}</yellow>': <gray>{reason}</gray></red>"
+    header: "<gold>Baneos de <yellow>{warp}</yellow> (<yellow>{count}</yellow>):</gold>"
+    entry: "<gray>- <yellow>{player}</yellow> <dark_gray>({reason}, caduca: {expires})</dark_gray></gray>"
+    empty: "<gray>No hay nadie baneado.</gray>"
+
+  managers:
+    added: "<green><yellow>{player}</yellow> añadido como gestor de '<yellow>{warp}</yellow>'.</green>"
+    removed: "<green><yellow>{player}</yellow> quitado como gestor de '<yellow>{warp}</yellow>'.</green>"
+    not-found: "<red><yellow>{player}</yellow> no es gestor de '<yellow>{warp}</yellow>'.</red>"
+    already-added: "<red><yellow>{player}</yellow> ya es gestor de '<yellow>{warp}</yellow>'.</red>"
+    is-owner: "<red><yellow>{player}</yellow> ya es el dueño de este warp.</red>"
+    header: "<gold>Gestores de <yellow>{warp}</yellow> (<yellow>{count}</yellow>):</gold>"
+    entry: "<gray>- <yellow>{player}</yellow></gray>"
+    empty: "<gray>Sin gestores.</gray>"
+
+  favourite:
+    added: "<green>'<yellow>{warp}</yellow>' añadido a tus favoritos.</green>"
+    removed: "<green>'<yellow>{warp}</yellow>' quitado de tus favoritos.</green>"
+
+  rate:
+    success: "<green>Has valorado '<yellow>{warp}</yellow>' con <yellow>{stars}</yellow>/5.</green>"
+    own-warp: "<red>No puedes valorar tu propio warp.</red>"
+    cooldown: "<red>Podrás cambiar tu valoración dentro de <yellow>{time}</yellow> h.</red>"
+
+  input:
+    prompt: "<yellow>{prompt}</yellow>"
+    cancelled: "<yellow>Cancelado.</yellow>"
+
+  prompts:
+    description: "Nueva descripción de '{name}' (escribe 'cancelar' para dejarla)"
+    icon: "Nuevo material del icono de '{name}', por ejemplo DIAMOND_BLOCK"
+    cost: "Nuevo coste de '{name}'"
+    password: "Nueva contraseña de '{name}'"
+    rename: "Nuevo nombre de '{name}'"
+    whitelist-add: "Jugador para añadir a la lista blanca de '{name}'"
+    ban-add: "Jugador para banear de '{name}'"
+    ban-reason: "Razón para banear a {player} (o 'skip')"
+    managers-add: "Jugador para añadir como gestor de '{name}'"
+    search: "Escribe tu búsqueda en el chat, o <white>cancelar</white>. Por ejemplo: <white>tienda</white> o parte del nombre de un warp"
+    rating-comment: "Escribe un comentario corto para tu valoración de {stars} estrellas, o 'skip'"
+
+  list:
+    header: "<gold>Warps de jugadores (<yellow>{count}</yellow>) — página <yellow>{page}</yellow>/<yellow>{pages}</yellow>:</gold>"
+    entry: "<gray>- <yellow>{name}</yellow> <dark_gray>de</dark_gray> <white>{owner}</white> <dark_gray>({world})</dark_gray></gray>"
+
+  sponsor:
+    success: "<green>'<yellow>{warp}</yellow>' está patrocinado durante <yellow>{hours}</yellow> h. Se han cobrado <yellow>{cost}</yellow>.</green>"
+    disabled: "<red>Los huecos patrocinados están desactivados en este servidor.</red>"
+    invalid-slot: "<red>Ese no es un hueco patrocinado válido.</red>"
+    slot-taken: "<red>Ese hueco patrocinado ya está ocupado.</red>"
+    already-sponsored: "<red>'<yellow>{warp}</yellow>' ya está patrocinado en otro hueco.</red>"
+
+# /glteleports reload
+reload:
+  success: "<green>Configuración recargada.</green>"
+  invalid: "<red>No se ha recargado: <yellow>{error}</yellow>. Se sigue usando la configuración anterior.</red>"
+  # {section} is read only at startup, so an edit to it needs a restart
+  restart-required: "<yellow><gold>{section}</gold> ha cambiado, pero solo se lee al arrancar. Reinicia el servidor para aplicarlo.</yellow>"
+
+# Teleport messages
+teleport:
+  # {name} is the home or warp arrived at, the other player for tpa and tpahere, and the server
+  # name for spawn. It is empty for teleports with nothing to name.
+  success: "<green>¡Teletransportado!</green>"
+  delay-cancelled: "<red>¡Teletransporte cancelado!</red>"
+  transferring: "<yellow>Enviándote a <gold>{server}</gold>...</yellow>"
+  refunded: "<green>Se te han devuelto <yellow>{cost}</yellow>.</green>"
+  returned: "<gray>Has vuelto a donde saliste de este servidor.</gray>"
+  tpoffline-arrived: "<green>Teletransportado a donde <yellow>{player}</yellow> se desconectó por última vez.</green>"
+  tpoffline-online: "<green><yellow>{player}</yellow> está conectado; teletransportado a su posición actual.</green>"
+  # Only shown once the queue is deeper than queue.notice-threshold; below that the wait is a
+  # tick or two and saying anything would be noise.
+  queued: "<gray>Teletransportando en breve... (<yellow>{position}</yellow> por delante de ti)</gray>"
+
+# Values substituted into placeholders and menus rather than sent on their own.
+placeholders:
+  unlimited: "∞"
+  free: "Gratis"
+
+# Homes shared through /homeinvite.
+share:
+  granted: "<green>Has dado a <yellow>{player}</yellow> acceso a <yellow>{home}</yellow>.</green>"
+  granted-temporary: "<green>Has dado a <yellow>{player}</yellow> acceso a <yellow>{home}</yellow> durante <yellow>{time}s</yellow>.</green>"
+  received: "<green><yellow>{player}</yellow> ha compartido su home <yellow>{home}</yellow> contigo. Usa <yellow>/home {player}:{home}</yellow>.</green>"
+  revoked: "<yellow>Has quitado a <yellow>{player}</yellow> el acceso a <yellow>{home}</yellow>.</yellow>"
+  permanent: "nunca"
+  header-received: "<gold>Homes compartidas contigo (<yellow>{count}</yellow>):</gold>"
+  header-given: "<gold>Homes que has compartido (<yellow>{count}</yellow>):</gold>"
+  entry-received: "<gray>- <yellow>{player}</yellow>:<white>{home}</white> <dark_gray>(caduca: {expires})</dark_gray></gray>"
+  entry-given: "<gray>- <white>{home}</white> <dark_gray>con</dark_gray> <yellow>{player}</yellow> <dark_gray>(caduca: {expires})</dark_gray></gray>"
+  none-received: "<gray>Nadie ha compartido una home contigo.</gray>"
+  none-given: "<gray>No has compartido ninguna home.</gray>"
+
+# /glteleports history
+history:
+  header: "<gold>Historial de teletransportes de <yellow>{subject}</yellow> (<yellow>{count}</yellow>):</gold>"
+  empty: "<gray>No hay teletransportes guardados de <yellow>{subject}</yellow>.</gray>"
+  entry: "<gray><dark_gray>{date}</dark_gray> <yellow>{type}</yellow> <white>{destination}</white> <dark_gray>{from} → {to}</dark_gray></gray>"
+  entry-cross: "<gray><dark_gray>{date}</dark_gray> <yellow>{type}</yellow> <white>{destination}</white> <aqua>{from-server} → {to-server}</aqua> <dark_gray>{to}</dark_gray></gray>"
+
+# /glteleports lock
+lock:
+  default-reason: "Mantenimiento"
+  placed: "<green>Cerrado <yellow>{type} {target}</yellow>: <gray>{reason}</gray></green>"
+  lifted: "<green>Reabierto <yellow>{type} {target}</yellow>.</green>"
+  not-found: "<red><yellow>{type} {target}</yellow> no estaba cerrado.</red>"
+  header: "<gold>Destinos cerrados (<yellow>{count}</yellow>):</gold>"
+  entry: "<gray>- <yellow>{type}</yellow> <white>{target}</white> <dark_gray>({reason}, por {by})</dark_gray></gray>"
+  none: "<gray>Ahora mismo no hay nada cerrado.</gray>"
+
+# /glteleports status
+status:
+  header: "<gold>Estado de GL-Teleports:</gold>"
+  database: "<gray>- almacenamiento: <white>{type}</white></gray>"
+  server: "<gray>- este servidor: <white>{server}</white></gray>"
+  bus-disabled: "<gray>- multiservidor: <white>desactivado en config.yml</white></gray>"
+  bus-offline: "<gray>- multiservidor: <red>sin conexión</red> — se rechazan los destinos de otros servidores; reintentando en segundo plano</gray>"
+  bus-online: "<gray>- multiservidor: <green>conectado</green> en el canal <white>{channel}</white></gray>"
+  servers: "<gray>- servidores vistos (<white>{count}</white>): <white>{servers}</white></gray>"
+  network-players: "<gray>- jugadores en otros servidores de la red: <white>{count}</white></gray>"
+  pending: "<gray>- teletransportes esperando a llegar aquí: <white>{count}</white></gray>"
+  version: "<gray>GL-Teleports <white>{version}</white></gray>"
+
+  # /glteleports debug <player>
+  debug-header: "<gold>Estado guardado de <yellow>{player}</yellow>:</gold>"
+  debug-homes: "<gray>- homes en memoria: <white>{count}</white> de <white>{limit}</white></gray>"
+  debug-delay: "<gray>- cuenta atrás en marcha: <white>{active}</white></gray>"
+  debug-immunity: "<gray>- inmunidad al daño: <white>{active}</white></gray>"
+  debug-requests: "<gray>- solicitudes de teletransporte: <white>{incoming}</white> recibidas, <white>{outgoing}</white> enviadas</gray>"
+  debug-cooldown: "<gray>- espera de <white>{type}</white>: <white>{time}</white> s</gray>"
+
+# /glteleports backup
+backup:
+  started: "<yellow>Escribiendo una copia de seguridad...</yellow>"
+  finished: "<green>Copia de seguridad guardada en <yellow>{file}</yellow>.</green>"
+  failed: "<red>No se ha podido guardar la copia de seguridad. Revisa la consola.</red>"
+
+# /glteleports migrate <source> [types] [confirm]
+migrate:
+  usage: '<gray>/glteleports migrate \<{sources}> [tipos] [confirm] (tipos: homes, warps, playerwarps; separa varios con comas)</gray>'
+  scanning: "<yellow>Leyendo los datos de <gold>{source}</gold>. Aún no se escribe nada...</yellow>"
+  importing: "<yellow>Importando los datos de <gold>{source}</gold>...</yellow>"
+  scan-header: "<gold>Análisis de la migración de {source}</gold> <gray>({storage}, {duration})</gray>"
+  done-header: "<green>Migración desde <gold>{source}</gold> terminada en <yellow>{duration}</yellow>.</green>"
+  selection: "<gray>Datos elegidos: <white>{selection}</white>.</gray>"
+  world-mappings: "<gray>Cambios de mundo de esta importación: <white>{mappings}</white>.</gray>"
+  summary-players: "<gray>Jugadores con homes: <white>{players}</white></gray>"
+  summary-homes: "<gray>Homes: <white>{found}</white> encontradas, <green>{imported}</green> para importar (<white>{new}</white> nuevas, <white>{renamed}</white> renombradas, <white>{replaced}</white> sustituyendo), <white>{unchanged}</white> ya están aquí, <yellow>{conflicts}</yellow> conflictos, <white>{elsewhere}</white> en otros servidores, <red>{invalid}</red> no válidas</gray>"
+  summary-warps: "<gray>Warps: <white>{found}</white> encontrados, <green>{imported}</green> para importar (<white>{new}</white> nuevos, <white>{renamed}</white> renombrados, <white>{replaced}</white> sustituyendo), <white>{unchanged}</white> ya están aquí, <yellow>{conflicts}</yellow> conflictos, <white>{elsewhere}</white> en otros servidores, <red>{invalid}</red> no válidos</gray>"
+  done-homes: "<gray>Homes importadas: <green>{imported}</green> (<white>{renamed}</white> renombradas, <white>{replaced}</white> sustituidas) · saltadas: <yellow>{skipped}</yellow> · fallidas: <red>{invalid}</red></gray>"
+  done-warps: "<gray>Warps importados: <green>{imported}</green> (<white>{renamed}</white> renombrados, <white>{replaced}</white> sustituidos) · saltados: <yellow>{skipped}</yellow> · fallidos: <red>{invalid}</red></gray>"
+  summary-player-warp-owners: "<gray>Jugadores con warps de jugador: <white>{players}</white></gray>"
+  summary-player-warps: "<gray>Warps de jugador: <white>{found}</white> encontrados, <green>{imported}</green> para importar (<white>{new}</white> nuevos, <white>{renamed}</white> renombrados), <white>{unchanged}</white> ya están aquí, <yellow>{conflicts}</yellow> conflictos, <white>{elsewhere}</white> en otros servidores, <red>{invalid}</red> no válidos</gray>"
+  done-player-warps: "<gray>Warps de jugador importados: <green>{imported}</green> (<white>{renamed}</white> renombrados) · saltados: <yellow>{skipped}</yellow> · fallidos: <red>{invalid}</red></gray>"
+  summary-player-warp-links: "<gray>Con ellos, para importar: favoritos <white>{favourites}</white>/{favourites-found}, valoraciones <white>{ratings}</white>/{ratings-found}, en lista blanca <white>{whitelist}</white>/{whitelist-found}, gestores <white>{managers}</white>/{managers-found}, baneos <white>{bans}</white>/{bans-found}</gray>"
+  done-player-warp-links: "<gray>Con ellos, importados: favoritos <green>{favourites}</green>/{favourites-found}, valoraciones <green>{ratings}</green>/{ratings-found}, en lista blanca <green>{whitelist}</green>/{whitelist-found}, gestores <green>{managers}</green>/{managers-found}, baneos <green>{bans}</green>/{bans-found}</gray>"
+  summary-player-warp-links-left: "<gray>Sin importar: <white>{with-warp}</white> son de warps que no se importan, <white>{duplicates}</white> duplicados unidos, <red>{invalid}</red> no válidos (valoraciones fuera de 1-5, baneos ya terminados).</gray>"
+  summary-unknown-categories: "<yellow>Categorías que no están en player-warps.yml: <white>{categories}</white>. Los warps las conservan; añádelas a player-warps.yml para verlas en el menú.</yellow>"
+  summary-adjusted: "<gray><white>{count}</white> entradas se importan con algún cambio (nombre, icono, texto acortado...); mira el registro.</gray>"
+  not-carried-over-header: "<yellow>Se quedan solo en el origen, sin equivalente aquí:</yellow>"
+  not-carried-over-entry: "<gray> - {what}: <white>{amount}</white></gray>"
+  summary-unreadable: "<red>{count}</red> <gray>registros no se han podido leer (archivos dañados, posiciones que faltan).</gray>"
+  summary-public: "<gray><white>{count}</white> homes públicas pasarán a ser homes normales; usa /homeinvite para volver a compartirlas.</gray>"
+  summary-restricted: "<gray><white>{count}</white> warps conservan el permiso que pedía el origen para usarlos.</gray>"
+  summary-unloaded-worlds: "<yellow>{count} entradas apuntan a mundos que no están cargados en este servidor; se importan, pero no se pueden usar hasta que existan esos mundos.</yellow>"
+  target-local: "<gray>El multiservidor está desactivado: todo se asigna a este servidor (<white>{server}</white>).</gray>"
+  target-source: "<gray>Las entradas conservan el servidor que guardó el origen; el resto se asigna a <white>{server}</white>.</gray>"
+  target-server: "<gray>Todo se asigna al servidor <white>{server}</white>.</gray>"
+  log-written: "<gray>Detalles: <white>{file}</white></gray>"
+  nothing-to-import: "<green>No hay nada que importar de {source}: todo ya está aquí o no se puede usar.</green>"
+  confirm: "<yellow>No se ha escrito nada. Los conflictos se tratarán como <gold>{policy}</gold>. Haz una copia de seguridad de tus datos y usa <gold>{command}</gold> antes de {seconds} s para importar.</yellow>"
+  errors:
+    unknown-source: "<red><yellow>{source}</yellow> no es un plugin que se pueda migrar. Disponibles: <yellow>{sources}</yellow>.</red>"
+    invalid-policy: "<red>migrate.conflict-policy es <yellow>{policy}</yellow> en config.yml; usa skip, rename o replace.</red>"
+    invalid-selection: "<red>Tipo de datos de migración desconocido <yellow>{selection}</yellow>; usa homes, warps, playerwarps o all.</red>"
+    invalid-world-mapping: "<red>migrate.world-mappings no es válido en config.yml: <yellow>{error}</yellow>. No se ha escrito nada.</red>"
+    already-running: "<red>Ya hay una migración en marcha. Espera a que termine.</red>"
+    scan-first: "<red>Vuelve a analizar y confirma antes de dos minutos con el mismo origen y los mismos tipos de datos. La política de conflictos y los cambios de mundo tampoco pueden cambiar.</red>"
+    not-found: "<red>No se han encontrado datos de {source} en <yellow>{path}</yellow>. ¿Está ahí la carpeta del plugin? Pon migrate.folders en config.yml para leerlos de otro sitio.</red>"
+    server-required: "<red>El multiservidor está activado y {source} no guarda a qué servidor pertenecen sus datos. Pon en <yellow>migrate.server</yellow> de config.yml el nombre de ese servidor e inténtalo de nuevo. No se ha escrito nada.</red>"
+    unsupported-database: "<red>{source} usa una base de datos de tipo <yellow>{type}</yellow>, que no se puede leer.</red>"
+    driver-missing: "<red>El controlador de base de datos <yellow>{driver}</yellow> no está disponible, así que no se pueden leer los datos de {source}. Reinicia el servidor para que se descargue.</red>"
+    connect-failed: "<red>No se ha podido conectar a la base de datos de {source}: <yellow>{error}</yellow>. No se ha escrito nada.</red>"
+    read-failed: "<red>No se han podido leer los datos de {source}: <yellow>{error}</yellow>. No se ha escrito nada.</red>"
+    write-failed: "<red>La importación ha fallado al escribir: <yellow>{error}</yellow>. Revisa la consola; en mysql, sqlite y h2 no se ha escrito nada.</red>"
+
+# Command usage lines, shown when a command is used incorrectly.
+# Single-quoted so the backslashes survive YAML: \< escapes the angle bracket for MiniMessage,
+# which would otherwise try to read <name> as a tag.
+usage:
+  glteleports: '<gray>/glteleports \<reload|backup|status|debug|history|lock|unlock|locks|migrate|version></gray>'
+  sethome: '<gray>/sethome [nombre]  |  /sethome \<jugador>:\<home> (staff)</gray>'
+  home: '<gray>/home \<nombre></gray>'
+  renamehome: '<gray>/renamehome \<antiguo> \<nuevo></gray>'
+  movehome: '<gray>/movehome \<nombre></gray>'
+  delhome: '<gray>/delhome \<nombre>  |  /delhome \<jugador>:\<home> (staff)</gray>'
+  listhomes: '<gray>/listhomes [jugador]</gray>'
+  setwarp: '<gray>/setwarp \<nombre> [permiso]</gray>'
+  warp: '<gray>/warp \<nombre> [jugador] (staff)</gray>'
+  warps: '<gray>/warps [página]</gray>'
+  editwarp: '<gray>/editwarp \<nombre> \<permission|cost|cooldown|delay> [valor|default]</gray>'
+  delwarp: '<gray>/delwarp \<nombre></gray>'
+  setspawn: '<gray>/setspawn</gray>'
+  spawn: '<gray>/spawn [jugador] (staff)</gray>'
+  tpa: '<gray>/tpa \<jugador></gray>'
+  tpahere: '<gray>/tpahere \<jugador></gray>'
+  tpaccept: '<gray>/tpaccept [jugador]</gray>'
+  tpdeny: '<gray>/tpdeny [jugador]</gray>'
+  tpacancel: '<gray>/tpacancel [jugador]</gray>'
+  tpatoggle: '<gray>/tpatoggle</gray>'
+  tpablock: '<gray>/tpablock \<add|remove|list> [jugador]</gray>'
+  homes: '<gray>/homes</gray>'
+  homeinvite: '<gray>/homeinvite \<jugador> \<home> [duración]</gray>'
+  homeuninvite: '<gray>/homeuninvite \<jugador> \<home></gray>'
+  homeinvites: '<gray>/homeinvites [received|given]</gray>'
+  pw: '<gray>/pw \<warp>  |  /pw set \<nombre> [jugador]  |  /pw remove \<warp>  |  /pw list [página] [jugador]  |  /pw settings \<warp>  |  mira la wiki para ver todos los subcomandos</gray>'
+  back: '<gray>/back</gray>'
+  tpoffline: '<gray>/tpoffline \<jugador></gray>'

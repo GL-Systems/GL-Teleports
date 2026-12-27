@@ -7,10 +7,11 @@ import org.glstudio.nexus.modules.menu.chat.ChatInputManager;
 import java.util.function.Consumer;
 
 /**
- * Asks a player to type something, with this plugin's own texts and the word {@code cancel}.
+ * Asks a player to type something, with this plugin's own texts and the words {@code cancel} and
+ * {@code cancelar}.
  */
 public class ChatPrompts {
-    private static final String CANCEL_WORD = "cancel";
+    private static final String[] CANCEL_WORDS = {"cancel", "cancelar"};
 
     private final ChatInputManager manager;
     private final LanguageFile messages;
@@ -48,7 +49,7 @@ public class ChatPrompts {
     public void request(Player player, String prompt, Consumer<String> onSubmit, Runnable onCancel) {
         messages.send(player, "player-warp.input.prompt", "{prompt}", prompt);
         manager.request(player)
-                .cancelWords(CANCEL_WORD)
+                .cancelWords(CANCEL_WORDS)
                 .onInput(onSubmit)
                 .onCancel(onCancel != null ? onCancel : () -> messages.send(player, "player-warp.input.cancelled"))
                 .start();

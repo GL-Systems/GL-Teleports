@@ -496,4 +496,25 @@ public interface GLTeleportsAPI {
      * @return {@code true} while the server is closed
      */
     boolean isServerLocked(String server);
+
+    /**
+     * Whether {@code player} accepts teleport requests ({@code /tpatoggle}).
+     *
+     * <p>Reads memory, loaded when the player joins.
+     *
+     * @param player the player
+     * @return {@code true} unless they turned requests off
+     */
+    boolean isTpaEnabled(Player player);
+
+    /**
+     * Turns {@code player}'s teleport requests on or off, as {@code /tpatoggle} does, and saves it. No
+     * message is sent: the caller tells the player.
+     *
+     * <p><b>Main thread.</b>
+     *
+     * @param player  the player
+     * @param enabled {@code true} to accept requests
+     */
+    void setTpaEnabled(Player player, boolean enabled);
 }
