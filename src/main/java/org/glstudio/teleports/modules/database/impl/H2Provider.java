@@ -2,6 +2,7 @@ package org.glstudio.teleports.modules.database.impl;
 
 import com.zaxxer.hikari.HikariDataSource;
 import org.glstudio.nexus.storage.DataSources;
+import org.glstudio.nexus.storage.DatabaseTransfer;
 import org.glstudio.teleports.GTeleports;
 import org.glstudio.teleports.modules.database.DatabaseManager;
 import org.glstudio.teleports.modules.model.Home;
@@ -54,6 +55,8 @@ public class H2Provider extends SqlProvider {
                 dataSource = DatabaseManager.settings(plugin).openPool(plugin.getDataFolder());
 
                 createTables();
+                // After the tables exist and before anything is read from them.
+                DatabaseTransfer.copyIfRequested(DatabaseManager.settings(plugin), dataSource, plugin.getDataFolder());
             } catch (Exception e) {
                 throw new RuntimeException("Failed to initialize H2 provider", e);
             }

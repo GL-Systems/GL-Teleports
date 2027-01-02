@@ -14,6 +14,11 @@ config-version: 2
 # different set of homes and warps.
 type: "yaml"
 
+# Copy the data of another database into this one when the plugin starts: sqlite, h2, mysql, mariadb or
+# postgresql (its section below must point at it). Set 'type' to the new database, this to the old one,
+# and restart. Only empty tables are filled, so once copied it does nothing; then set it back to "".
+copy-from: ""
+
 # Seconds to wait for the database when the server starts (1-60).
 connect-timeout: 10
 
